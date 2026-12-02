@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\ApiAvatarController;
 use App\Http\Controllers\Api\ApiPasswordController;
 use App\Http\Controllers\Api\ApiPreferencesController;
 use App\Http\Controllers\Api\ApiProfileController;
+use App\Http\Controllers\Api\ApiTokenController;
 use App\Http\Controllers\Api\Auth\ApiEmailVerificationController;
 use App\Http\Controllers\Api\Auth\ApiLoginController;
 use App\Http\Controllers\Api\Auth\ApiLogoutController;
@@ -39,5 +40,7 @@ Route::middleware('auth:sanctum')->group(function (): void {
         Route::delete('/user/avatar', [ApiAvatarController::class, 'destroy'])->name('api.avatar.destroy');
         Route::put('/user/preferences', [ApiPreferencesController::class, 'update'])->name('api.preferences.update');
         Route::delete('/user', [ApiAccountController::class, 'destroy'])->name('api.account.destroy');
+        Route::get('/user/tokens', [ApiTokenController::class, 'index'])->name('api.tokens.index');
+        Route::delete('/user/tokens/{tokenId}', [ApiTokenController::class, 'destroy'])->name('api.tokens.destroy');
     });
 });

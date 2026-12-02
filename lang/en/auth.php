@@ -23,4 +23,5 @@ return [
     'verification_invalid' => 'This verification link is invalid or has expired.',
 
     'last_admin' => 'You cannot delete the last administrator account.',
+    'current_token' => 'Use logout to revoke the current device.',
 ];
