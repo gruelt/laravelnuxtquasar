@@ -30,7 +30,12 @@ const columns = computed<QTableColumn[]>(() => [
 
 const roleOptions = computed(() => [{ label: t('admin.users.allRoles'), value: null }, ...roleNames.value.map((name) => ({ label: name, value: name }))])
 
+let latestRequest = 0
+let debounce: ReturnType<typeof setTimeout> | undefined
+
 async function fetchPage(page: number, perPage: number): Promise<void> {
+  clearTimeout(debounce)
+  const requestId = ++latestRequest
   loading.value = true
   try {
     const response = await $api<Paginated<User>>('/admin/users', {
@@ -41,20 +46,25 @@ async function fetchPage(page: number, perPage: number): Promise<void> {
         role: role.value || undefined,
       },
     })
+    if (requestId !== latestRequest) {
+      return
+    }
     rows.value = response.data
     pagination.value = { page: response.meta.current_page, rowsPerPage: response.meta.per_page, rowsNumber: response.meta.total }
   } catch {
-    Notify.create({ type: 'negative', message: t('common.error') })
+    if (requestId === latestRequest) {
+      Notify.create({ type: 'negative', message: t('common.error') })
+    }
   } finally {
-    loading.value = false
+    if (requestId === latestRequest) {
+      loading.value = false
+    }
   }
 }
 
 function onRequest(props: { pagination: { page: number; rowsPerPage: number } }): void {
   void fetchPage(props.pagination.page, props.pagination.rowsPerPage)
 }
-
-let debounce: ReturnType<typeof setTimeout> | undefined
 
 watch(search, () => {
   clearTimeout(debounce)
