@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Middleware\EnsureEmailIsVerifiedForApi;
+use App\Http\Middleware\EnsureTwoFactorIsEnabledWhenRequired;
+use App\Http\Middleware\SetLocaleFromHeader;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -13,7 +16,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->api(append: [
+            SetLocaleFromHeader::class,
+        ]);
+
+        $middleware->alias([
+            'verified' => EnsureEmailIsVerifiedForApi::class,
+            'two-factor.enforced' => EnsureTwoFactorIsEnabledWhenRequired::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
