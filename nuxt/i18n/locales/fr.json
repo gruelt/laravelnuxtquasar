@@ -1,0 +1,11 @@
+{
+  "app": { "name": "Starter Kit" },
+  "common": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "confirm": "Confirmer",
+    "loading": "Chargement…",
+    "error": "Une erreur s'est produite."
+  }
+}
