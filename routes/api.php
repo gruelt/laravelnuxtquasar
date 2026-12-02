@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\Auth\ApiLoginController;
 use App\Http\Controllers\Api\Auth\ApiLogoutController;
+use App\Http\Controllers\Api\Auth\ApiPasswordResetController;
 use App\Http\Controllers\Api\Auth\ApiRegisterController;
 use App\Http\Controllers\Api\Auth\ApiTwoFactorChallengeController;
 use App\Http\Resources\UserResource;
@@ -12,6 +13,8 @@ Route::prefix('auth')->group(function (): void {
     Route::post('/register', ApiRegisterController::class)->name('api.register');
     Route::post('/login', ApiLoginController::class)->middleware('throttle:login')->name('api.login');
     Route::post('/two-factor-challenge', ApiTwoFactorChallengeController::class)->middleware('throttle:6,1')->name('api.two-factor-challenge');
+    Route::post('/forgot-password', [ApiPasswordResetController::class, 'sendLink'])->middleware('throttle:6,1')->name('password.email');
+    Route::post('/reset-password', [ApiPasswordResetController::class, 'reset'])->middleware('throttle:6,1')->name('password.update.api');
 });
 
 Route::middleware('auth:sanctum')->group(function (): void {
