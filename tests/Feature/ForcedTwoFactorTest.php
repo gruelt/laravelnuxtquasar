@@ -8,7 +8,9 @@ beforeEach(fn () => Setting::setValue(Setting::TwoFactorRequiredRoles, ['manager
 
 it('blocks forced users without 2fa from protected routes', function () {
     Sanctum::actingAs(User::factory()->manager()->create());
-    $this->getJson('/api/user/tokens')->assertForbidden()->assertJsonPath('code', 'two_factor_required');
+    $this->getJson('/api/user/tokens')->assertForbidden()
+        ->assertJsonPath('code', 'two_factor_required')
+        ->assertJsonPath('message', __('auth.two_factor_required'));
 });
 
 it('still lets forced users reach what they need to comply', function () {

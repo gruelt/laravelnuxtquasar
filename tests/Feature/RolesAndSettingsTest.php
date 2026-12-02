@@ -18,6 +18,17 @@ it('stores and reads settings as json', function () {
         ->and(Setting::getValue('missing', 'fallback'))->toBe('fallback');
 });
 
+it('drops the cached setting when the row is updated or deleted directly', function () {
+    Setting::setValue(Setting::TwoFactorRequiredRoles, ['admin']);
+    expect(Setting::getValue(Setting::TwoFactorRequiredRoles))->toBe(['admin']);
+
+    Setting::query()->where('key', Setting::TwoFactorRequiredRoles)->first()->update(['value' => ['manager']]);
+    expect(Setting::getValue(Setting::TwoFactorRequiredRoles))->toBe(['manager']);
+
+    Setting::query()->where('key', Setting::TwoFactorRequiredRoles)->first()->delete();
+    expect(Setting::getValue(Setting::TwoFactorRequiredRoles, 'none'))->toBe('none');
+});
+
 it('gives factory admins the admin role', function () {
     expect(User::factory()->admin()->create()->roles->pluck('name')->all())->toBe(['admin']);
 });

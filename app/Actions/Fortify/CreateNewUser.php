@@ -18,13 +18,15 @@ class CreateNewUser implements CreatesNewUsers
     /**
      * Validate and create a newly registered user.
      *
-     * @param  array<string, string>  $input
+     * @param  array<string, mixed>  $input
      *
      * @throws ValidationException
      */
     public function create(array $input): User
     {
-        $input['email'] = Str::lower(trim((string) ($input['email'] ?? '')));
+        if (is_string($input['email'] ?? null)) {
+            $input['email'] = Str::lower(trim($input['email']));
+        }
 
         Validator::make($input, [
             'name' => ['required', 'string', 'max:255'],

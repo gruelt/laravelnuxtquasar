@@ -31,3 +31,10 @@ it('blocks unverified users from updating the profile', function () {
     $this->putJson('/api/user/profile', ['name' => 'X', 'email' => 'x@example.com'])
         ->assertForbidden()->assertJsonPath('code', 'email_not_verified');
 });
+
+it('rejects a non-string email with a validation error', function () {
+    Sanctum::actingAs(User::factory()->create());
+
+    $this->putJson('/api/user/profile', ['name' => 'Name', 'email' => ['x']])
+        ->assertUnprocessable()->assertJsonValidationErrors('email');
+});

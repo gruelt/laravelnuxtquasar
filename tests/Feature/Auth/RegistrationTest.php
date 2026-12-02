@@ -32,3 +32,18 @@ it('requires a device name', function () {
         'password' => 'Password123!', 'password_confirmation' => 'Password123!',
     ])->assertUnprocessable()->assertJsonValidationErrors('device_name');
 });
+
+it('throttles registration after six attempts per minute', function () {
+    foreach (range(1, 6) as $i) {
+        $this->postJson('/api/auth/register', ['name' => 'John', 'device_name' => 'test'])->assertUnprocessable();
+    }
+
+    $this->postJson('/api/auth/register', ['name' => 'John', 'device_name' => 'test'])->assertTooManyRequests();
+});
+
+it('rejects a non-string email with a validation error', function () {
+    $this->postJson('/api/auth/register', [
+        'name' => 'John', 'email' => ['x'],
+        'password' => 'Password123!', 'password_confirmation' => 'Password123!', 'device_name' => 'test',
+    ])->assertUnprocessable()->assertJsonValidationErrors('email');
+});

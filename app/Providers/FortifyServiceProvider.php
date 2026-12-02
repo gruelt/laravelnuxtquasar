@@ -45,7 +45,7 @@ class FortifyServiceProvider extends ServiceProvider
             $signedUrl = URL::temporarySignedRoute('api.verification.verify', now()->addMinutes(60), [
                 'id' => $user->getKey(),
                 'hash' => sha1($user->getEmailForVerification()),
-            ]);
+            ], absolute: false);
 
             parse_str((string) parse_url($signedUrl, PHP_URL_QUERY), $query);
 
@@ -57,14 +57,15 @@ class FortifyServiceProvider extends ServiceProvider
             ]);
         });
 
-        RateLimiter::for('login', function (Request $request) {
-            $throttleKey = Str::lower($request->input('email')).'|'.$request->ip();
+        RateLimiter::for('login', function (Request $request): Limit {
+            $email = $request->input('email');
+            $throttleKey = Str::lower(is_string($email) ? $email : '').'|'.$request->ip();
 
             return Limit::perMinute(5)->by($throttleKey);
         });
 
-        RateLimiter::for('two-factor', function (Request $request) {
-            return Limit::perMinute(5)->by($request->session()->get('login.id'));
+        RateLimiter::for('password-check', function (Request $request): Limit {
+            return Limit::perMinute(6)->by('pw|'.($request->user()?->getKey() ?? $request->ip()));
         });
     }
 }

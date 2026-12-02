@@ -4,6 +4,7 @@ use App\Models\User;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\URL;
 use Laravel\Sanctum\Sanctum;
 
 function verificationParams(User $user): array
@@ -24,6 +25,16 @@ it('verifies the email from the link parameters', function () {
     $params = verificationParams($user);
     Sanctum::actingAs($user);
     $this->postJson('/api/auth/email/verify', $params)->assertOk()->assertJsonStructure(['message', 'user']);
+    expect($user->fresh()->hasVerifiedEmail())->toBeTrue();
+});
+
+it('verifies even when the app url changed after the link was signed', function () {
+    $user = User::factory()->unverified()->create();
+    $params = verificationParams($user);
+    config(['app.url' => 'https://api.example.test']);
+    URL::forceRootUrl('https://api.example.test');
+    Sanctum::actingAs($user);
+    $this->postJson('/api/auth/email/verify', $params)->assertOk();
     expect($user->fresh()->hasVerifiedEmail())->toBeTrue();
 });
 
@@ -82,5 +93,7 @@ it('does not resend to an already verified user', function () {
 it('blocks unverified users from verified routes with a code', function () {
     Sanctum::actingAs(User::factory()->unverified()->create());
     $this->putJson('/api/user/preferences', ['theme_mode' => 'dark'])
-        ->assertForbidden()->assertJsonPath('code', 'email_not_verified');
+        ->assertForbidden()
+        ->assertJsonPath('code', 'email_not_verified')
+        ->assertJsonPath('message', __('auth.email_not_verified'));
 })->skip(fn () => ! Route::has('api.preferences.update'), 'route added in Task 9');

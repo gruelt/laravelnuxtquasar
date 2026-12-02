@@ -83,3 +83,13 @@ it('disables 2fa', function () {
     $this->deleteJson('/api/user/two-factor', ['password' => 'password'])->assertNoContent();
     expect($user->fresh()->two_factor_secret)->toBeNull();
 });
+
+it('throttles password attempts when disabling two factor', function () {
+    Sanctum::actingAs(User::factory()->withTwoFactor()->create());
+
+    foreach (range(1, 6) as $i) {
+        $this->deleteJson('/api/user/two-factor', ['password' => 'wrong'])->assertUnprocessable();
+    }
+
+    $this->deleteJson('/api/user/two-factor', ['password' => 'wrong'])->assertTooManyRequests();
+});

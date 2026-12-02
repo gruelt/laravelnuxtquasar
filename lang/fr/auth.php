@@ -9,10 +9,11 @@ return [
     'email_already_verified' => 'Votre adresse e-mail est déjà vérifiée.',
     'verification_link_sent' => 'Un nouveau lien de vérification a été envoyé.',
     'verification_invalid' => 'Ce lien de vérification est invalide ou a expiré.',
-    'last_admin' => 'Vous ne pouvez pas supprimer le dernier compte administrateur.',
-    'current_token' => 'Utilisez la déconnexion pour révoquer l\'appareil actuel.',
+    'last_admin' => 'Le dernier administrateur ne peut pas être retiré.',
+    'current_token' => 'Utilisez la déconnexion pour révoquer l’appareil actuel.',
     'two_factor_already_enabled' => 'L’authentification à deux facteurs est déjà activée.',
     'two_factor_not_enabled' => 'L’authentification à deux facteurs n’est pas activée.',
     'two_factor_no_pending_setup' => 'Aucune configuration à deux facteurs n’est en cours. Lancez d’abord la configuration.',
     'two_factor_required' => 'L’authentification à deux facteurs est obligatoire pour votre compte.',
+    'email_not_verified' => 'Votre adresse e-mail n’est pas vérifiée.',
 ];

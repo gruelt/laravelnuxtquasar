@@ -47,3 +47,13 @@ it('lets one of two admins delete their account', function () {
 
     expect(User::find($user->id))->toBeNull();
 });
+
+it('throttles password attempts on account deletion', function () {
+    Sanctum::actingAs(deletableUser());
+
+    foreach (range(1, 6) as $i) {
+        $this->deleteJson('/api/user', ['password' => 'wrong'])->assertUnprocessable();
+    }
+
+    $this->deleteJson('/api/user', ['password' => 'wrong'])->assertTooManyRequests();
+});

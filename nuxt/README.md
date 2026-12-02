@@ -13,7 +13,8 @@ Nuxt 4 + Quasar single-page app (`ssr: false`) consuming the Laravel API.
 - `middleware/` route guards
 - `config/menu.ts` sidebar definition
 - `app.config.ts` branding and accent colors
-- `i18n/locales/` `en.json`, `fr.json`
+
+Outside `app/`, translations live in `i18n/locales/` (`en.json`, `fr.json`) at the Nuxt root.
 
 ## Rebrand
 

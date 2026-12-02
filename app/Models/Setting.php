@@ -17,6 +17,15 @@ class Setting extends Model
     public const TwoFactorRequiredRoles = 'two_factor_required_roles';
 
     /**
+     * Drop the cached copy whenever a setting row is written or removed.
+     */
+    protected static function booted(): void
+    {
+        static::saved(fn (Setting $setting) => Cache::forget("settings.{$setting->key}"));
+        static::deleted(fn (Setting $setting) => Cache::forget("settings.{$setting->key}"));
+    }
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
@@ -43,12 +52,10 @@ class Setting extends Model
     }
 
     /**
-     * Persist a setting and drop its cached copy.
+     * Persist a setting; the saved hook drops its cached copy.
      */
     public static function setValue(string $key, mixed $value): void
     {
         static::query()->updateOrCreate(['key' => $key], ['value' => $value]);
-
-        Cache::forget("settings.{$key}");
     }
 }

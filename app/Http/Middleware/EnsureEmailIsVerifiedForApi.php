@@ -18,7 +18,7 @@ class EnsureEmailIsVerifiedForApi
 
         if ($user instanceof MustVerifyEmail && ! $user->hasVerifiedEmail()) {
             return response()->json([
-                'message' => 'Your email address is not verified.',
+                'message' => __('auth.email_not_verified'),
                 'code' => 'email_not_verified',
             ], 403);
         }

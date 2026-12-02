@@ -22,10 +22,11 @@ return [
     'verification_link_sent' => 'A new verification link has been sent.',
     'verification_invalid' => 'This verification link is invalid or has expired.',
 
-    'last_admin' => 'You cannot delete the last administrator account.',
+    'last_admin' => 'The last administrator cannot be removed.',
     'current_token' => 'Use logout to revoke the current device.',
     'two_factor_already_enabled' => 'Two-factor authentication is already enabled.',
     'two_factor_not_enabled' => 'Two-factor authentication is not enabled.',
     'two_factor_no_pending_setup' => 'No two-factor setup is pending. Start the setup first.',
     'two_factor_required' => 'Two-factor authentication is required for your account.',
+    'email_not_verified' => 'Your email address is not verified.',
 ];

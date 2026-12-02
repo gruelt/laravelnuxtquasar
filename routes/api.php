@@ -21,7 +21,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('auth')->group(function (): void {
-    Route::post('/register', ApiRegisterController::class)->name('api.register');
+    Route::post('/register', ApiRegisterController::class)->middleware('throttle:6,1')->name('api.register');
     Route::post('/login', ApiLoginController::class)->middleware('throttle:login')->name('api.login');
     Route::post('/two-factor-challenge', ApiTwoFactorChallengeController::class)->middleware('throttle:6,1')->name('api.two-factor-challenge');
     Route::post('/forgot-password', [ApiPasswordResetController::class, 'sendLink'])->middleware('throttle:6,1')->name('password.email');
@@ -38,20 +38,20 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::post('/auth/email/verification-notification', [ApiEmailVerificationController::class, 'resend'])->middleware('throttle:6,1')->name('api.verification.send');
 
     Route::middleware('verified')->group(function (): void {
-        Route::post('/user/two-factor', [ApiTwoFactorController::class, 'enable'])->name('api.two-factor.enable');
-        Route::post('/user/two-factor/confirm', [ApiTwoFactorController::class, 'confirm'])->name('api.two-factor.confirm');
-        Route::post('/user/two-factor/recovery-codes/show', [ApiTwoFactorController::class, 'showRecoveryCodes'])->name('api.two-factor.recovery-codes.show');
-        Route::post('/user/two-factor/recovery-codes', [ApiTwoFactorController::class, 'regenerateRecoveryCodes'])->name('api.two-factor.recovery-codes.regenerate');
-        Route::delete('/user/two-factor', [ApiTwoFactorController::class, 'disable'])->name('api.two-factor.disable');
+        Route::post('/user/two-factor', [ApiTwoFactorController::class, 'enable'])->middleware('throttle:password-check')->name('api.two-factor.enable');
+        Route::post('/user/two-factor/confirm', [ApiTwoFactorController::class, 'confirm'])->middleware('throttle:password-check')->name('api.two-factor.confirm');
+        Route::post('/user/two-factor/recovery-codes/show', [ApiTwoFactorController::class, 'showRecoveryCodes'])->middleware('throttle:password-check')->name('api.two-factor.recovery-codes.show');
+        Route::post('/user/two-factor/recovery-codes', [ApiTwoFactorController::class, 'regenerateRecoveryCodes'])->middleware('throttle:password-check')->name('api.two-factor.recovery-codes.regenerate');
+        Route::delete('/user/two-factor', [ApiTwoFactorController::class, 'disable'])->middleware('throttle:password-check')->name('api.two-factor.disable');
     });
 
     Route::middleware(['verified', 'two-factor.enforced'])->group(function (): void {
         Route::put('/user/profile', [ApiProfileController::class, 'update'])->name('api.profile.update');
-        Route::put('/user/password', [ApiPasswordController::class, 'update'])->name('api.password.update');
+        Route::put('/user/password', [ApiPasswordController::class, 'update'])->middleware('throttle:password-check')->name('api.password.update');
         Route::post('/user/avatar', [ApiAvatarController::class, 'store'])->name('api.avatar.store');
         Route::delete('/user/avatar', [ApiAvatarController::class, 'destroy'])->name('api.avatar.destroy');
         Route::put('/user/preferences', [ApiPreferencesController::class, 'update'])->name('api.preferences.update');
-        Route::delete('/user', [ApiAccountController::class, 'destroy'])->name('api.account.destroy');
+        Route::delete('/user', [ApiAccountController::class, 'destroy'])->middleware('throttle:password-check')->name('api.account.destroy');
         Route::get('/user/tokens', [ApiTokenController::class, 'index'])->name('api.tokens.index');
         Route::delete('/user/tokens/{tokenId}', [ApiTokenController::class, 'destroy'])->whereNumber('tokenId')->name('api.tokens.destroy');
 

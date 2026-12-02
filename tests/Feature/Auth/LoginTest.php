@@ -30,6 +30,11 @@ it('throttles after five failed attempts', function () {
         ->assertTooManyRequests();
 });
 
+it('rejects a non-string email with a validation error', function () {
+    $this->postJson('/api/auth/login', ['email' => ['x'], 'password' => 'password', 'device_name' => 't'])
+        ->assertUnprocessable()->assertJsonValidationErrors('email');
+});
+
 it('revokes only the current token on logout and others on logout-others', function () {
     $user = User::factory()->create();
     $current = $user->createToken('a')->plainTextToken;

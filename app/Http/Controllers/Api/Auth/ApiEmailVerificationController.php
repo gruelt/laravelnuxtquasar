@@ -25,15 +25,15 @@ class ApiEmailVerificationController extends Controller
 
         $user = $request->user();
 
-        // Signed routes are generated with ksorted parameters, so the query order must match.
+        // Signed routes are generated relative and with ksorted parameters, so the query order must match.
         $signedUrl = route('api.verification.verify', [
             'expires' => $data['expires'],
             'hash' => $data['hash'],
             'id' => $data['id'],
             'signature' => $data['signature'],
-        ]);
+        ], absolute: false);
 
-        $isValid = URL::hasValidSignature(Request::create($signedUrl))
+        $isValid = URL::hasValidSignature(Request::create($signedUrl), absolute: false)
             && (string) $user->getKey() === (string) $data['id']
             && hash_equals(sha1($user->getEmailForVerification()), (string) $data['hash']);
 

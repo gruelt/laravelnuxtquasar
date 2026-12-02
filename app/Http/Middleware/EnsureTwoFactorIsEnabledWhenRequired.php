@@ -21,7 +21,7 @@ class EnsureTwoFactorIsEnabledWhenRequired
             && $user->two_factor_confirmed_at === null
             && TwoFactorRequirement::appliesTo($user)) {
             return response()->json([
-                'message' => 'Two-factor authentication is required for your role.',
+                'message' => __('auth.two_factor_required'),
                 'code' => 'two_factor_required',
             ], 403);
         }

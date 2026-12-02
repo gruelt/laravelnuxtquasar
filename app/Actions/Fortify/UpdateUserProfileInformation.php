@@ -15,13 +15,15 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
     /**
      * Validate and update the given user's profile information.
      *
-     * @param  array<string, string>  $input
+     * @param  array<string, mixed>  $input
      *
      * @throws ValidationException
      */
     public function update(User $user, array $input): void
     {
-        $input['email'] = Str::lower(trim((string) ($input['email'] ?? '')));
+        if (is_string($input['email'] ?? null)) {
+            $input['email'] = Str::lower(trim($input['email']));
+        }
 
         Validator::make($input, [
             'name' => ['required', 'string', 'max:255'],
