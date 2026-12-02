@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\Auth;
 
 use App\Actions\Auth\IssueAuthToken;
+use App\Actions\Auth\TwoFactorLoginChallenge;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Models\User;
@@ -13,7 +14,7 @@ use Illuminate\Validation\ValidationException;
 
 class ApiLoginController extends Controller
 {
-    public function __invoke(LoginRequest $request, IssueAuthToken $issueAuthToken): JsonResponse
+    public function __invoke(LoginRequest $request, IssueAuthToken $issueAuthToken, TwoFactorLoginChallenge $challenge): JsonResponse
     {
         $user = User::query()
             ->where('email', Str::lower(trim($request->string('email')->toString())))
@@ -28,7 +29,16 @@ class ApiLoginController extends Controller
             throw ValidationException::withMessages(['email' => __('auth.failed')]);
         }
 
-        return $issueAuthToken->handle($user, $request->string('device_name')->toString());
+        $deviceName = $request->string('device_name')->toString();
+
+        if ($user->two_factor_secret !== null && $user->two_factor_confirmed_at !== null) {
+            return response()->json([
+                'two_factor' => true,
+                'challenge_token' => $challenge->create($user, $deviceName),
+            ]);
+        }
+
+        return $issueAuthToken->handle($user, $deviceName);
     }
 
     /**

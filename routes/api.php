@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\Auth\ApiLoginController;
 use App\Http\Controllers\Api\Auth\ApiLogoutController;
 use App\Http\Controllers\Api\Auth\ApiRegisterController;
+use App\Http\Controllers\Api\Auth\ApiTwoFactorChallengeController;
 use App\Http\Resources\UserResource;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -10,6 +11,7 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('auth')->group(function (): void {
     Route::post('/register', ApiRegisterController::class)->name('api.register');
     Route::post('/login', ApiLoginController::class)->middleware('throttle:login')->name('api.login');
+    Route::post('/two-factor-challenge', ApiTwoFactorChallengeController::class)->middleware('throttle:6,1')->name('api.two-factor-challenge');
 });
 
 Route::middleware('auth:sanctum')->group(function (): void {
