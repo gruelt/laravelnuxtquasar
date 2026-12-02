@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\Auth\ApiEmailVerificationController;
 use App\Http\Controllers\Api\Auth\ApiLoginController;
 use App\Http\Controllers\Api\Auth\ApiLogoutController;
 use App\Http\Controllers\Api\Auth\ApiPasswordResetController;
@@ -22,6 +23,9 @@ Route::middleware('auth:sanctum')->group(function (): void {
 
     Route::post('/auth/logout', [ApiLogoutController::class, 'logout'])->name('api.logout');
     Route::post('/auth/logout-others', [ApiLogoutController::class, 'logoutOthers'])->name('api.logout-others');
+
+    Route::post('/auth/email/verify', [ApiEmailVerificationController::class, 'verify'])->name('api.verification.verify');
+    Route::post('/auth/email/verification-notification', [ApiEmailVerificationController::class, 'resend'])->middleware('throttle:6,1')->name('api.verification.send');
 
     Route::middleware(['verified', 'two-factor.enforced'])->group(function (): void {
         //

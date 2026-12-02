@@ -17,5 +17,9 @@ return [
     'password' => 'The provided password is incorrect.',
     'two_factor_failed' => 'Invalid or expired two-factor code.',
     'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
+    'email_verified' => 'Your email address has been verified.',
+    'email_already_verified' => 'Your email address is already verified.',
+    'verification_link_sent' => 'A new verification link has been sent.',
+    'verification_invalid' => 'This verification link is invalid or has expired.',
 
 ];
