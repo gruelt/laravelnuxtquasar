@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { Notify } from 'quasar'
+
 const props = defineProps<{
   modelValue: boolean
   title: string
@@ -14,10 +16,23 @@ const emit = defineEmits<{
 }>()
 
 let result: unknown = null
+let completed = false
 
 const { data, loading, errors, run } = useForm(
   async (form: { password: string }) => {
-    result = await props.action(form.password)
+    completed = false
+    try {
+      result = await props.action(form.password)
+      completed = true
+    } catch (e) {
+      const err = e as { status?: number; statusCode?: number; data?: { message?: string } }
+      if ((err.status ?? err.statusCode) === 403) {
+        Notify.create({ type: 'negative', message: err.data?.message ?? (e as Error).message })
+        emit('update:modelValue', false)
+        return
+      }
+      throw e
+    }
   },
   { password: '' },
 )
@@ -35,9 +50,10 @@ watch(
 )
 
 async function submit(): Promise<void> {
-  if (await run()) {
+  if ((await run()) && completed) {
+    const outcome = result
     emit('update:modelValue', false)
-    emit('done', result)
+    emit('done', outcome)
   }
 }
 </script>

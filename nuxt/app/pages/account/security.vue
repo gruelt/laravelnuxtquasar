@@ -12,7 +12,8 @@ const route = useRoute()
 
 const isEnabled = computed(() => auth.user?.two_factor_enabled === true)
 const isRequired = computed(() => auth.user?.two_factor_required === true)
-const isForced = computed(() => route.query.forced === '1' || (isRequired.value && !isEnabled.value))
+const isForced = computed(() => isRequired.value && !isEnabled.value)
+const cameFromForced = ref(route.query.forced === '1')
 
 const setup = ref<{ secret: string; qr_svg: string } | null>(null)
 const recoveryCodes = ref<string[]>([])
@@ -39,23 +40,31 @@ const dialogConfig = computed(() => {
   }
 })
 
-async function runDialogAction(password: string): Promise<unknown> {
-  const action = dialogAction.value
+interface DialogResult {
+  action: PasswordAction
+  data: unknown
+}
+
+async function runDialogAction(password: string): Promise<DialogResult> {
+  const action = dialogAction.value ?? 'enable'
   switch (action) {
     case 'show':
-      return $api<{ recovery_codes: string[] }>('/user/two-factor/recovery-codes/show', { method: 'POST', body: { password } })
+      return { action, data: await $api<{ recovery_codes: string[] }>('/user/two-factor/recovery-codes/show', { method: 'POST', body: { password } }) }
     case 'regenerate':
-      return $api<{ recovery_codes: string[] }>('/user/two-factor/recovery-codes', { method: 'POST', body: { password } })
+      return { action, data: await $api<{ recovery_codes: string[] }>('/user/two-factor/recovery-codes', { method: 'POST', body: { password } }) }
     case 'disable':
-      return $api('/user/two-factor', { method: 'DELETE', body: { password } })
+      return { action, data: await $api('/user/two-factor', { method: 'DELETE', body: { password } }) }
     default:
-      return $api<{ secret: string; qr_svg: string }>('/user/two-factor', { method: 'POST', body: { password } })
+      return { action, data: await $api<{ secret: string; qr_svg: string }>('/user/two-factor', { method: 'POST', body: { password } }) }
   }
 }
 
-async function onDialogDone(result: unknown): Promise<void> {
-  const action = dialogAction.value
+async function onDialogDone(outcome: unknown): Promise<void> {
+  const { action, data: result } = outcome as DialogResult
   if (action === 'enable') {
+    if (isForced.value) {
+      cameFromForced.value = true
+    }
     setup.value = result as { secret: string; qr_svg: string }
   } else if (action === 'show' || action === 'regenerate') {
     recoveryCodes.value = (result as { recovery_codes: string[] }).recovery_codes
@@ -118,7 +127,7 @@ function downloadCodes(): void {
         <q-btn flat color="primary" icon="content_copy" :label="$t('account.security.copy')" @click="copyCodes" />
         <q-btn flat color="primary" icon="download" :label="$t('account.security.download')" @click="downloadCodes" />
         <q-space />
-        <q-btn v-if="isForced" color="primary" :label="$t('account.security.continue')" to="/" />
+        <q-btn v-if="cameFromForced" color="primary" :label="$t('account.security.continue')" to="/" />
         <q-btn v-else flat :label="$t('account.security.done')" @click="recoveryCodes = []" />
       </q-card-actions>
     </q-card>
@@ -162,6 +171,8 @@ function downloadCodes(): void {
         <q-btn flat color="primary" :label="$t('account.security.showCodes')" @click="dialogAction = 'show'" />
         <q-btn flat color="primary" :label="$t('account.security.regenerate')" @click="dialogAction = 'regenerate'" />
         <q-btn v-if="!isRequired" flat color="negative" :label="$t('account.security.disable')" @click="dialogAction = 'disable'" />
+        <q-space />
+        <q-btn v-if="cameFromForced" color="primary" :label="$t('account.security.continue')" to="/" />
       </q-card-actions>
     </q-card>
 
