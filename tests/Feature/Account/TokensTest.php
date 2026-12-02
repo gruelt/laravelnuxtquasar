@@ -30,3 +30,10 @@ it('refuses to revoke the current token', function () {
 
     expect($user->tokens()->count())->toBe(1);
 });
+
+it('returns 404 for a non-numeric token id', function () {
+    $user = User::factory()->create();
+    $current = $user->createToken('laptop')->plainTextToken;
+
+    $this->withToken($current)->deleteJson('/api/user/tokens/abc')->assertNotFound();
+});

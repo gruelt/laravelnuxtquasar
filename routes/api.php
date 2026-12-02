@@ -41,6 +41,6 @@ Route::middleware('auth:sanctum')->group(function (): void {
         Route::put('/user/preferences', [ApiPreferencesController::class, 'update'])->name('api.preferences.update');
         Route::delete('/user', [ApiAccountController::class, 'destroy'])->name('api.account.destroy');
         Route::get('/user/tokens', [ApiTokenController::class, 'index'])->name('api.tokens.index');
-        Route::delete('/user/tokens/{tokenId}', [ApiTokenController::class, 'destroy'])->name('api.tokens.destroy');
+        Route::delete('/user/tokens/{tokenId}', [ApiTokenController::class, 'destroy'])->whereNumber('tokenId')->name('api.tokens.destroy');
     });
 });
