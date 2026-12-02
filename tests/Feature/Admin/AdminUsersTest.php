@@ -123,3 +123,14 @@ it('requires at least one role', function () {
         ->assertUnprocessable()
         ->assertJsonValidationErrors('roles');
 });
+
+it('rejects role names that differ only by case', function (string $name) {
+    Sanctum::actingAs(User::factory()->manager()->create());
+    $target = User::factory()->create();
+
+    $this->putJson(route('api.admin.users.roles.update', $target), ['roles' => [$name]])
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors('roles.0');
+
+    expect($target->roles()->pluck('name')->all())->not->toContain('admin');
+})->with(['Admin', 'ADMIN']);

@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Models\Role;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateUserRolesRequest extends FormRequest
 {
@@ -15,13 +17,13 @@ class UpdateUserRolesRequest extends FormRequest
     }
 
     /**
-     * @return array<string, list<string>>
+     * @return array<string, list<mixed>>
      */
     public function rules(): array
     {
         return [
             'roles' => ['required', 'array', 'min:1'],
-            'roles.*' => ['string', 'distinct', 'exists:roles,name'],
+            'roles.*' => ['string', 'distinct', Rule::in(Role::query()->pluck('name')->all())],
         ];
     }
 }

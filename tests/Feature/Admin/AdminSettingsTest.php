@@ -38,3 +38,11 @@ it('denies managers the settings', function () {
     $this->getJson(route('api.admin.settings.show'))->assertForbidden();
     $this->putJson(route('api.admin.settings.update'), ['two_factor_required_roles' => []])->assertForbidden();
 });
+
+it('rejects settings role names that differ only by case', function () {
+    Sanctum::actingAs(User::factory()->admin()->create());
+
+    $this->putJson(route('api.admin.settings.update'), ['two_factor_required_roles' => ['Admin']])
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors('two_factor_required_roles.0');
+});

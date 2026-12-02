@@ -46,12 +46,14 @@ class ApiUserController extends Controller
      */
     public function updateRoles(UpdateUserRolesRequest $request, User $user, LastAdminGuard $guard): UserResource
     {
-        /** @var list<string> $roleNames */
-        $roleNames = $request->validated('roles');
+        /** @var list<string> $requestedNames */
+        $requestedNames = $request->validated('roles');
+
+        $roles = Role::query()->whereIn('name', $requestedNames)->get();
+        $roleNames = $roles->pluck('name')->all();
+        $roleIds = $roles->pluck('id')->all();
 
         Gate::authorize('updateRoles', [$user, $roleNames]);
-
-        $roleIds = Role::query()->whereIn('name', $roleNames)->pluck('id')->all();
 
         $removesAdmin = $user->roles()->where('name', Role::Admin)->exists()
             && ! in_array(Role::Admin, $roleNames, true);
