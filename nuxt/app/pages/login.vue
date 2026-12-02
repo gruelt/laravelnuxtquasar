@@ -7,13 +7,12 @@ const route = useRoute()
 const { data, loading, fieldProps, run } = useForm(
   async (form: { email: string; password: string }) => {
     const result = await auth.login(form.email, form.password)
+    const redirect = safeRedirect(route.query.redirect)
     if (result === 'two_factor') {
-      await navigateTo('/two-factor-challenge')
+      await navigateTo({ path: '/two-factor-challenge', query: redirect ? { redirect } : {} })
       return
     }
-    const redirect = route.query.redirect
-    const safe = typeof redirect === 'string' && redirect.startsWith('/') && !redirect.startsWith('//')
-    await navigateTo(safe ? redirect : '/')
+    await navigateTo(redirect ?? '/')
   },
   { email: '', password: '' },
 )

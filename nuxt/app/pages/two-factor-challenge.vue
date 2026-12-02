@@ -18,9 +18,7 @@ const useRecovery = ref(false)
 const { data, loading, fieldProps, run } = useForm(
   async (form: { code: string; recovery_code: string }) => {
     await auth.completeTwoFactor(useRecovery.value ? { recovery_code: form.recovery_code } : { code: form.code })
-    const redirect = route.query.redirect
-    const safe = typeof redirect === 'string' && redirect.startsWith('/') && !redirect.startsWith('//')
-    await navigateTo(safe ? redirect : '/')
+    await navigateTo(safeRedirect(route.query.redirect) ?? '/')
   },
   { code: '', recovery_code: '' },
 )
