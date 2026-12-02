@@ -24,4 +24,8 @@ return [
 
     'last_admin' => 'You cannot delete the last administrator account.',
     'current_token' => 'Use logout to revoke the current device.',
+    'two_factor_already_enabled' => 'Two-factor authentication is already enabled.',
+    'two_factor_not_enabled' => 'Two-factor authentication is not enabled.',
+    'two_factor_no_pending_setup' => 'No two-factor setup is pending. Start the setup first.',
+    'two_factor_required' => 'Two-factor authentication is required for your account.',
 ];

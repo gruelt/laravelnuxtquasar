@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\ApiPasswordController;
 use App\Http\Controllers\Api\ApiPreferencesController;
 use App\Http\Controllers\Api\ApiProfileController;
 use App\Http\Controllers\Api\ApiTokenController;
+use App\Http\Controllers\Api\ApiTwoFactorController;
 use App\Http\Controllers\Api\Auth\ApiEmailVerificationController;
 use App\Http\Controllers\Api\Auth\ApiLoginController;
 use App\Http\Controllers\Api\Auth\ApiLogoutController;
@@ -32,6 +33,14 @@ Route::middleware('auth:sanctum')->group(function (): void {
 
     Route::post('/auth/email/verify', [ApiEmailVerificationController::class, 'verify'])->name('api.verification.verify');
     Route::post('/auth/email/verification-notification', [ApiEmailVerificationController::class, 'resend'])->middleware('throttle:6,1')->name('api.verification.send');
+
+    Route::middleware('verified')->group(function (): void {
+        Route::post('/user/two-factor', [ApiTwoFactorController::class, 'enable'])->name('api.two-factor.enable');
+        Route::post('/user/two-factor/confirm', [ApiTwoFactorController::class, 'confirm'])->name('api.two-factor.confirm');
+        Route::post('/user/two-factor/recovery-codes/show', [ApiTwoFactorController::class, 'showRecoveryCodes'])->name('api.two-factor.recovery-codes.show');
+        Route::post('/user/two-factor/recovery-codes', [ApiTwoFactorController::class, 'regenerateRecoveryCodes'])->name('api.two-factor.recovery-codes.regenerate');
+        Route::delete('/user/two-factor', [ApiTwoFactorController::class, 'disable'])->name('api.two-factor.disable');
+    });
 
     Route::middleware(['verified', 'two-factor.enforced'])->group(function (): void {
         Route::put('/user/profile', [ApiProfileController::class, 'update'])->name('api.profile.update');
