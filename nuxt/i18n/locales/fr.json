@@ -155,5 +155,46 @@
       "logoutOthers": "Déconnecter les autres appareils",
       "loggedOutOthers": "Les autres appareils ont été déconnectés."
     }
+  },
+  "admin": {
+    "users": {
+      "title": "Utilisateurs",
+      "search": "Rechercher par nom ou e-mail",
+      "roleFilter": "Rôle",
+      "allRoles": "Tous les rôles",
+      "name": "Nom",
+      "email": "E-mail",
+      "roles": "Rôles",
+      "verified": "Vérifié",
+      "twoFactor": "2FA",
+      "actions": "Actions",
+      "yes": "Oui",
+      "no": "Non",
+      "editRoles": "Modifier les rôles",
+      "noData": "Aucun utilisateur trouvé."
+    },
+    "editRoles": {
+      "title": "Modifier les rôles de {name}",
+      "readOnly": "Cet utilisateur est administrateur. Seul un administrateur peut modifier ses rôles.",
+      "adminOnly": "Seul un administrateur peut attribuer le rôle admin.",
+      "saved": "Rôles mis à jour.",
+      "forbidden": "Vous n’êtes pas autorisé à modifier les rôles de cet utilisateur."
+    },
+    "roles": {
+      "title": "Rôles",
+      "name": "Nom",
+      "description": "Description",
+      "level": "Niveau",
+      "usersCount": "Utilisateurs"
+    },
+    "settings": {
+      "title": "Paramètres",
+      "twoFactorRoles": "Rôles devant utiliser l’authentification à deux facteurs",
+      "twoFactorHint": "Les utilisateurs ayant l’un de ces rôles doivent configurer la 2FA avant d’utiliser l’application.",
+      "saved": "Paramètres enregistrés.",
+      "warnTitle": "Authentification à deux facteurs requise",
+      "warnMessage": "Vous avez un rôle qui exigera la 2FA et vous ne l’avez pas activée. Il vous sera demandé de la configurer immédiatement.",
+      "warnConfirm": "Enregistrer quand même"
+    }
   }
 }

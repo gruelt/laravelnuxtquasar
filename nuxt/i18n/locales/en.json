@@ -155,5 +155,46 @@
       "logoutOthers": "Sign out other devices",
       "loggedOutOthers": "Other devices have been signed out."
     }
+  },
+  "admin": {
+    "users": {
+      "title": "Users",
+      "search": "Search by name or email",
+      "roleFilter": "Role",
+      "allRoles": "All roles",
+      "name": "Name",
+      "email": "Email",
+      "roles": "Roles",
+      "verified": "Verified",
+      "twoFactor": "2FA",
+      "actions": "Actions",
+      "yes": "Yes",
+      "no": "No",
+      "editRoles": "Edit roles",
+      "noData": "No users found."
+    },
+    "editRoles": {
+      "title": "Edit roles for {name}",
+      "readOnly": "This user is an administrator. Only an administrator can change their roles.",
+      "adminOnly": "Only an administrator can grant the admin role.",
+      "saved": "Roles updated.",
+      "forbidden": "You are not allowed to change this user’s roles."
+    },
+    "roles": {
+      "title": "Roles",
+      "name": "Name",
+      "description": "Description",
+      "level": "Level",
+      "usersCount": "Users"
+    },
+    "settings": {
+      "title": "Settings",
+      "twoFactorRoles": "Roles that must use two-factor authentication",
+      "twoFactorHint": "Users holding any of these roles must set up 2FA before using the app.",
+      "saved": "Settings saved.",
+      "warnTitle": "Two-factor authentication required",
+      "warnMessage": "You hold a role that will require 2FA and you have not enabled it. You will be asked to set up 2FA immediately.",
+      "warnConfirm": "Save anyway"
+    }
   }
 }
