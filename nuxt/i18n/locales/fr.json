@@ -1,0 +1,200 @@
+{
+  "app": {
+    "name": "Starter Kit"
+  },
+  "common": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "confirm": "Confirmer",
+    "loading": "Chargement…",
+    "error": "Une erreur s'est produite."
+  },
+  "theme": {
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système"
+  },
+  "locale": {
+    "label": "Langue"
+  },
+  "auth": {
+    "backToLogin": "Retour à la connexion",
+    "fields": {
+      "name": "Nom",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "passwordConfirmation": "Confirmer le mot de passe",
+      "newPassword": "Nouveau mot de passe"
+    },
+    "login": {
+      "title": "Connexion",
+      "submit": "Se connecter",
+      "forgot": "Mot de passe oublié ?",
+      "register": "Créer un compte"
+    },
+    "register": {
+      "title": "Créer un compte",
+      "submit": "S’inscrire",
+      "haveAccount": "Déjà un compte ? Se connecter"
+    },
+    "forgot": {
+      "title": "Mot de passe oublié",
+      "intro": "Saisissez votre e-mail et nous vous enverrons un lien de réinitialisation.",
+      "submit": "Envoyer le lien"
+    },
+    "reset": {
+      "title": "Réinitialiser le mot de passe",
+      "submit": "Réinitialiser le mot de passe",
+      "success": "Votre mot de passe a été réinitialisé."
+    },
+    "twoFactor": {
+      "title": "Authentification à deux facteurs",
+      "codeIntro": "Saisissez le code de votre application d’authentification.",
+      "recoveryIntro": "Saisissez l’un de vos codes de récupération.",
+      "code": "Code d’authentification",
+      "recoveryCode": "Code de récupération",
+      "submit": "Vérifier",
+      "useRecovery": "Utiliser un code de récupération",
+      "useCode": "Utiliser un code d’authentification"
+    },
+    "verify": {
+      "title": "Vérifiez votre e-mail",
+      "notice": "Nous vous avons envoyé un lien de vérification. Consultez votre boîte de réception et cliquez sur le lien pour continuer.",
+      "verifying": "Vérification de votre e-mail…",
+      "failed": "Ce lien de vérification est invalide ou a expiré.",
+      "resend": "Renvoyer l’e-mail de vérification",
+      "logout": "Se déconnecter"
+    }
+  },
+  "menu": {
+    "main": "Principal",
+    "account": "Compte",
+    "admin": "Administration",
+    "dashboard": "Tableau de bord",
+    "profile": "Profil",
+    "password": "Mot de passe",
+    "security": "Sécurité",
+    "sessions": "Sessions",
+    "users": "Utilisateurs",
+    "roles": "Rôles",
+    "settings": "Paramètres",
+    "logout": "Se déconnecter",
+    "toggle": "Afficher ou masquer le menu",
+    "userMenu": "Menu utilisateur"
+  },
+  "dashboard": {
+    "welcome": "Bienvenue, {name}",
+    "intro": "Voici votre tableau de bord. Utilisez le menu pour gérer votre compte."
+  },
+  "error": {
+    "home": "Retour à l’accueil",
+    "403": {
+      "title": "Accès refusé",
+      "message": "Vous n’avez pas la permission d’afficher cette page."
+    },
+    "404": {
+      "title": "Page introuvable",
+      "message": "La page que vous recherchez n’existe pas."
+    },
+    "other": {
+      "title": "Une erreur s’est produite",
+      "message": "Une erreur inattendue est survenue. Veuillez réessayer."
+    }
+  },
+  "account": {
+    "profile": {
+      "title": "Profil",
+      "saved": "Profil mis à jour.",
+      "emailChanged": "Profil mis à jour. Un e-mail de vérification a été envoyé à votre nouvelle adresse.",
+      "avatar": "Avatar (image, 2 Mo max)",
+      "avatarRejected": "Le fichier doit être une image de 2 Mo maximum.",
+      "removeAvatar": "Supprimer l’avatar",
+      "dangerZone": "Zone de danger",
+      "deleteWarning": "La suppression de votre compte est définitive et irréversible.",
+      "deleteAccount": "Supprimer le compte",
+      "deleteConfirm": "Saisissez votre mot de passe pour supprimer définitivement votre compte."
+    },
+    "password": {
+      "title": "Mot de passe",
+      "current": "Mot de passe actuel",
+      "success": "Mot de passe mis à jour."
+    },
+    "security": {
+      "title": "Sécurité",
+      "forced": "L’authentification à deux facteurs est obligatoire pour votre compte. Configurez-la pour continuer.",
+      "enable": "Activer l’authentification à deux facteurs",
+      "disable": "Désactiver l’authentification à deux facteurs",
+      "disabled": "Authentification à deux facteurs désactivée.",
+      "disabledTitle": "L’authentification à deux facteurs est désactivée",
+      "disabledIntro": "Ajoutez une couche de sécurité supplémentaire à votre compte avec une application d’authentification.",
+      "enabledTitle": "Authentification à deux facteurs",
+      "enabledBadge": "Activée",
+      "enabledIntro": "Votre compte est protégé par une application d’authentification.",
+      "setupTitle": "Configurez votre application d’authentification",
+      "setupIntro": "Scannez ce code QR avec votre application d’authentification, puis saisissez le code affiché.",
+      "secretLabel": "Ou saisissez cette clé manuellement :",
+      "recoveryCodes": "Codes de récupération",
+      "recoveryIntro": "Conservez ces codes en lieu sûr. Chacun peut être utilisé une seule fois si vous perdez l’accès à votre application d’authentification.",
+      "copy": "Copier",
+      "copied": "Codes de récupération copiés.",
+      "download": "Télécharger",
+      "continue": "Continuer",
+      "done": "Terminé",
+      "showCodes": "Afficher les codes de récupération",
+      "regenerate": "Régénérer les codes de récupération"
+    },
+    "sessions": {
+      "title": "Sessions",
+      "thisDevice": "Cet appareil",
+      "lastUsed": "Dernière utilisation : {date}",
+      "never": "jamais",
+      "revoke": "Révoquer",
+      "revokeTitle": "Révoquer la session",
+      "revokeMessage": "Déconnecter l’appareil « {name} » ?",
+      "logoutOthers": "Déconnecter les autres appareils",
+      "loggedOutOthers": "Les autres appareils ont été déconnectés."
+    }
+  },
+  "admin": {
+    "users": {
+      "title": "Utilisateurs",
+      "search": "Rechercher par nom ou e-mail",
+      "roleFilter": "Rôle",
+      "allRoles": "Tous les rôles",
+      "name": "Nom",
+      "email": "E-mail",
+      "roles": "Rôles",
+      "verified": "Vérifié",
+      "twoFactor": "2FA",
+      "actions": "Actions",
+      "yes": "Oui",
+      "no": "Non",
+      "editRoles": "Modifier les rôles",
+      "noData": "Aucun utilisateur trouvé."
+    },
+    "editRoles": {
+      "title": "Modifier les rôles de {name}",
+      "readOnly": "Vous ne pouvez modifier que les rôles des utilisateurs d’un niveau inférieur au vôtre.",
+      "levelLimited": "Les rôles d’un niveau supérieur au vôtre ne peuvent être ni attribués ni retirés.",
+      "saved": "Rôles mis à jour.",
+      "forbidden": "Vous n’êtes pas autorisé à modifier les rôles de cet utilisateur."
+    },
+    "roles": {
+      "title": "Rôles",
+      "name": "Nom",
+      "description": "Description",
+      "level": "Niveau",
+      "usersCount": "Utilisateurs"
+    },
+    "settings": {
+      "title": "Paramètres",
+      "twoFactorRoles": "Rôles devant utiliser l’authentification à deux facteurs",
+      "twoFactorHint": "Les utilisateurs ayant l’un de ces rôles doivent configurer la 2FA avant d’utiliser l’application.",
+      "saved": "Paramètres enregistrés.",
+      "warnTitle": "Authentification à deux facteurs requise",
+      "warnMessage": "Vous avez un rôle qui exigera la 2FA et vous ne l’avez pas activée. Il vous sera demandé de la configurer immédiatement.",
+      "warnConfirm": "Enregistrer quand même"
+    }
+  }
+}

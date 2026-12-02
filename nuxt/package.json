@@ -1,0 +1,27 @@
+{
+  "name": "nuxt",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@nuxtjs/i18n": "^10.7.0",
+    "@pinia/nuxt": "^1.0.3",
+    "@quasar/extras": "^2.1.0",
+    "nuxt": "^4.7.1",
+    "nuxt-quasar-ui": "^3.1.2",
+    "pinia": "^4.1.0",
+    "quasar": "^2.27.0",
+    "vue": "^3.5.46",
+    "vue-router": "^5.5.3"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3",
+    "vue-tsc": "^3.3.14"
+  }
+}

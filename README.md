@@ -1,58 +1,68 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel + Nuxt Starter Kit
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A reusable starter kit: a Laravel 13 JSON API (Sanctum tokens, headless Fortify, roles, forced 2FA, admin API) and a Nuxt 4 + Quasar SPA (in `/nuxt`) that renders every screen. Runs locally with Laravel Sail.
 
-## About Laravel
+**API-only: no web controllers (Nuxt renders every screen).** Everything lives under `app/Http/Controllers/Api` and `routes/api.php`.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Stack
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Laravel 13, PHP 8.5, Sanctum (Bearer tokens), Fortify (headless), Pest
+- MariaDB, Mailpit, Sail (plus a `nuxt` service)
+- Nuxt 4 (SPA, `ssr: false`), Quasar, Pinia, `@nuxtjs/i18n` (en/fr)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Quick start
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+cp .env.example .env
+composer install   # no local PHP: docker run --rm -u "$(id -u):$(id -g)" -v "$(pwd):/var/www/html" -w /var/www/html laravelsail/php85-composer:latest composer install --ignore-platform-reqs
+./vendor/bin/sail up -d
+./vendor/bin/sail artisan key:generate
+./vendor/bin/sail artisan migrate --seed
+./vendor/bin/sail artisan storage:link
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+| Service | URL |
+| --- | --- |
+| API | http://localhost/api |
+| SPA (Nuxt) | http://localhost:3000 |
+| Mailpit | http://localhost:8025 |
 
-## Contributing
+Demo admin (seeded in the `local` environment only): `admin@example.com` / `password`.
+Create a real admin: `./vendor/bin/sail artisan app:make-admin you@example.com`.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Authentication flow
 
-## Code of Conduct
+- Clients authenticate with Sanctum personal access tokens sent as `Authorization: Bearer <token>`. `POST /api/auth/login` takes `email`, `password`, `device_name`.
+- 2FA login is two steps: if the user has 2FA enabled, login returns a challenge token instead of an access token; send it with a TOTP or recovery code to `POST /api/auth/two-factor-challenge` to get the real token.
+- Emails (verification, password reset) link to the frontend (`FRONTEND_URL`); the SPA then calls the API.
+- Two-factor can be made mandatory per role (admin setting `two_factor_required_roles`). Users holding such a role are blocked by the `two-factor.enforced` middleware until they enable 2FA; the SPA redirects them to the security page.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Full endpoint list: `php artisan route:list --path=api`.
 
-## Security Vulnerabilities
+## Roles
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Roles live in the `roles` table with a `level` (seeded: user 10, manager 50, admin 100). Admins may do anything, except remove the last administrator (by demotion or account deletion). Managers can list users and change roles by level: they may only edit users whose highest role level is strictly below their own, and only add or remove active roles whose level is at or below their own highest level. With the seeded roles a manager can promote a user to manager, but cannot edit another manager, an admin or themselves, and cannot grant admin. The admin users list returns `meta.assignable_roles` and a per-row `can_edit_roles` flag so the SPA follows the same rule.
 
-## License
+## Extending
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- **Add a role**: add a constant on `App\Models\Role` and an entry in `database/seeders/RoleSeeder.php` (`['level' => n, 'description' => ...]`). `level` orders roles by privilege (user 10, manager 50, admin 100); higher means more privileged. Run `php artisan db:seed --class=RoleSeeder`.
+- **Add a setting**: add a key constant on `App\Models\Setting`, a default in `SettingSeeder`, read with `Setting::getValue($key, $default)` and write with `Setting::setValue($key, $value)` (cached until written). Expose it through `ApiSettingController` and the SPA page `nuxt/app/pages/admin/settings.vue`.
+- **Scoped roles**: add nullable scope columns (for example `team_id`) to the `role_user` table, as noted in the comment in its migration, and filter on them in policies.
+- **Add a policy**: follow `app/Policies/RolePolicy.php`: query `RoleUser` directly (not a cached relation), grant admins in `before()`, and implement the specific abilities. Expose results as `can` flags in `UserResource` for the SPA.
+- **Add a model**: use `php artisan make:model Thing -mfs`, then an `Api` controller in `app/Http/Controllers/Api`, a policy, and an API Resource, with routes in `routes/api.php`. No web controller or Blade view; add the screen in `nuxt/` (see `nuxt/README.md`).
+
+## Tests
+
+```bash
+php artisan test --compact
+vendor/bin/pint --dirty --format agent
+```
+
+Tests use SQLite in memory.
+
+## Production notes
+
+- Email-verification links are signed on the path only (relative signature), so verification does not depend on `APP_URL`; still set `APP_URL` to the public API host for other generated URLs.
+- `FRONTEND_URL` must be the public SPA origin (used in email links).
+- CORS: `config/cors.php` allows `api/*`; set the allowed origins to your SPA origin.
+- Set `NUXT_PUBLIC_API_BASE` for the SPA build (for example `https://api.example.com/api`). The demo admin is not seeded outside `local`; use `app:make-admin`.

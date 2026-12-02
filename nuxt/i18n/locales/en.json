@@ -1,0 +1,200 @@
+{
+  "app": {
+    "name": "Starter Kit"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "confirm": "Confirm",
+    "loading": "Loading…",
+    "error": "Something went wrong."
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "locale": {
+    "label": "Language"
+  },
+  "auth": {
+    "backToLogin": "Back to sign in",
+    "fields": {
+      "name": "Name",
+      "email": "Email",
+      "password": "Password",
+      "passwordConfirmation": "Confirm password",
+      "newPassword": "New password"
+    },
+    "login": {
+      "title": "Sign in",
+      "submit": "Sign in",
+      "forgot": "Forgot your password?",
+      "register": "Create an account"
+    },
+    "register": {
+      "title": "Create an account",
+      "submit": "Register",
+      "haveAccount": "Already have an account? Sign in"
+    },
+    "forgot": {
+      "title": "Forgot password",
+      "intro": "Enter your email and we will send you a reset link.",
+      "submit": "Send reset link"
+    },
+    "reset": {
+      "title": "Reset password",
+      "submit": "Reset password",
+      "success": "Your password has been reset."
+    },
+    "twoFactor": {
+      "title": "Two-factor authentication",
+      "codeIntro": "Enter the code from your authenticator app.",
+      "recoveryIntro": "Enter one of your recovery codes.",
+      "code": "Authentication code",
+      "recoveryCode": "Recovery code",
+      "submit": "Verify",
+      "useRecovery": "Use a recovery code",
+      "useCode": "Use an authentication code"
+    },
+    "verify": {
+      "title": "Verify your email",
+      "notice": "We sent you a verification link. Check your inbox and click the link to continue.",
+      "verifying": "Verifying your email…",
+      "failed": "This verification link is invalid or has expired.",
+      "resend": "Resend verification email",
+      "logout": "Sign out"
+    }
+  },
+  "menu": {
+    "main": "Main",
+    "account": "Account",
+    "admin": "Administration",
+    "dashboard": "Dashboard",
+    "profile": "Profile",
+    "password": "Password",
+    "security": "Security",
+    "sessions": "Sessions",
+    "users": "Users",
+    "roles": "Roles",
+    "settings": "Settings",
+    "logout": "Sign out",
+    "toggle": "Toggle menu",
+    "userMenu": "User menu"
+  },
+  "dashboard": {
+    "welcome": "Welcome, {name}",
+    "intro": "This is your dashboard. Use the menu to manage your account."
+  },
+  "error": {
+    "home": "Back to home",
+    "403": {
+      "title": "Access denied",
+      "message": "You do not have permission to view this page."
+    },
+    "404": {
+      "title": "Page not found",
+      "message": "The page you are looking for does not exist."
+    },
+    "other": {
+      "title": "Something went wrong",
+      "message": "An unexpected error occurred. Please try again."
+    }
+  },
+  "account": {
+    "profile": {
+      "title": "Profile",
+      "saved": "Profile updated.",
+      "emailChanged": "Profile updated. A verification email was sent to your new address.",
+      "avatar": "Avatar (image, 2 MB max)",
+      "avatarRejected": "The file must be an image of 2 MB or less.",
+      "removeAvatar": "Remove avatar",
+      "dangerZone": "Danger zone",
+      "deleteWarning": "Deleting your account is permanent and cannot be undone.",
+      "deleteAccount": "Delete account",
+      "deleteConfirm": "Enter your password to permanently delete your account."
+    },
+    "password": {
+      "title": "Password",
+      "current": "Current password",
+      "success": "Password updated."
+    },
+    "security": {
+      "title": "Security",
+      "forced": "Two-factor authentication is required for your account. Set it up to continue.",
+      "enable": "Enable two-factor authentication",
+      "disable": "Disable two-factor authentication",
+      "disabled": "Two-factor authentication disabled.",
+      "disabledTitle": "Two-factor authentication is off",
+      "disabledIntro": "Add an extra layer of security to your account with an authenticator app.",
+      "enabledTitle": "Two-factor authentication",
+      "enabledBadge": "Enabled",
+      "enabledIntro": "Your account is protected with an authenticator app.",
+      "setupTitle": "Set up your authenticator app",
+      "setupIntro": "Scan this QR code with your authenticator app, then enter the code it shows.",
+      "secretLabel": "Or enter this key manually:",
+      "recoveryCodes": "Recovery codes",
+      "recoveryIntro": "Store these codes somewhere safe. Each one can be used once if you lose access to your authenticator app.",
+      "copy": "Copy",
+      "copied": "Recovery codes copied.",
+      "download": "Download",
+      "continue": "Continue",
+      "done": "Done",
+      "showCodes": "Show recovery codes",
+      "regenerate": "Regenerate recovery codes"
+    },
+    "sessions": {
+      "title": "Sessions",
+      "thisDevice": "This device",
+      "lastUsed": "Last used: {date}",
+      "never": "never",
+      "revoke": "Revoke",
+      "revokeTitle": "Revoke session",
+      "revokeMessage": "Sign out the device “{name}”?",
+      "logoutOthers": "Sign out other devices",
+      "loggedOutOthers": "Other devices have been signed out."
+    }
+  },
+  "admin": {
+    "users": {
+      "title": "Users",
+      "search": "Search by name or email",
+      "roleFilter": "Role",
+      "allRoles": "All roles",
+      "name": "Name",
+      "email": "Email",
+      "roles": "Roles",
+      "verified": "Verified",
+      "twoFactor": "2FA",
+      "actions": "Actions",
+      "yes": "Yes",
+      "no": "No",
+      "editRoles": "Edit roles",
+      "noData": "No users found."
+    },
+    "editRoles": {
+      "title": "Edit roles for {name}",
+      "readOnly": "You can only change the roles of users below your own level.",
+      "levelLimited": "Roles above your own level cannot be granted or removed.",
+      "saved": "Roles updated.",
+      "forbidden": "You are not allowed to change this user’s roles."
+    },
+    "roles": {
+      "title": "Roles",
+      "name": "Name",
+      "description": "Description",
+      "level": "Level",
+      "usersCount": "Users"
+    },
+    "settings": {
+      "title": "Settings",
+      "twoFactorRoles": "Roles that must use two-factor authentication",
+      "twoFactorHint": "Users holding any of these roles must set up 2FA before using the app.",
+      "saved": "Settings saved.",
+      "warnTitle": "Two-factor authentication required",
+      "warnMessage": "You hold a role that will require 2FA and you have not enabled it. You will be asked to set up 2FA immediately.",
+      "warnConfirm": "Save anyway"
+    }
+  }
+}
