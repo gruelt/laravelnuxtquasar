@@ -22,6 +22,10 @@ export interface User {
   created_at: string
 }
 
+export interface AdminUser extends User {
+  can_edit_roles: boolean
+}
+
 export interface TokenInfo {
   id: number
   name: string
@@ -49,4 +53,8 @@ export interface Paginated<T> {
     last_page: number
     [key: string]: unknown
   }
+}
+
+export type AdminUsersPage = Paginated<AdminUser> & {
+  meta: Paginated<AdminUser>['meta'] & { assignable_roles: string[] }
 }

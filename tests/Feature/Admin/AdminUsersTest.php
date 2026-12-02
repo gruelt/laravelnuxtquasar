@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Role;
 use App\Models\User;
 use Database\Seeders\RoleSeeder;
 use Laravel\Sanctum\Sanctum;
@@ -69,13 +70,90 @@ it('forbids a manager from granting admin', function () {
         ->assertForbidden();
 });
 
-it('lets a manager change their own roles from manager to user', function () {
+it('forbids a manager from changing their own roles', function () {
     $manager = User::factory()->manager()->create();
     Sanctum::actingAs($manager);
 
     $this->putJson(route('api.admin.users.roles.update', $manager), ['roles' => ['user']])
+        ->assertForbidden();
+
+    expect($manager->roles()->pluck('name')->all())->toContain('manager');
+});
+
+it('forbids a manager from editing a peer manager', function () {
+    Sanctum::actingAs(User::factory()->manager()->create());
+    $peer = User::factory()->manager()->create();
+
+    $this->putJson(route('api.admin.users.roles.update', $peer), ['roles' => ['user']])
+        ->assertForbidden();
+
+    expect($peer->roles()->pluck('name')->all())->toContain('manager');
+});
+
+it('forbids a manager from editing an admin', function () {
+    Sanctum::actingAs(User::factory()->manager()->create());
+    $admin = User::factory()->admin()->create();
+
+    $this->putJson(route('api.admin.users.roles.update', $admin), ['roles' => ['admin', 'user']])
+        ->assertForbidden();
+});
+
+it('forbids a manager from granting a role above their level', function () {
+    Role::factory()->create(['name' => 'owner', 'level' => 200]);
+    Sanctum::actingAs(User::factory()->manager()->create());
+    $target = User::factory()->create();
+
+    $this->putJson(route('api.admin.users.roles.update', $target), ['roles' => ['owner']])
+        ->assertForbidden();
+
+    expect($target->roles()->pluck('name')->all())->not->toContain('owner');
+});
+
+it('rejects inactive roles', function () {
+    Role::factory()->create(['name' => 'legacy', 'level' => 5, 'active' => false]);
+    Sanctum::actingAs(User::factory()->admin()->create());
+
+    $this->putJson(route('api.admin.users.roles.update', User::factory()->create()), ['roles' => ['legacy']])
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors('roles.0');
+});
+
+it('exposes assignable roles and per-row editability to a manager', function () {
+    Role::factory()->create(['name' => 'owner', 'level' => 200]);
+    Role::factory()->create(['name' => 'legacy', 'level' => 5, 'active' => false]);
+    $manager = User::factory()->manager()->create(['name' => 'B Manager']);
+    Sanctum::actingAs($manager);
+    User::factory()->admin()->create(['name' => 'A Admin']);
+    User::factory()->create(['name' => 'C User'])->roles()->attach(Role::query()->where('name', 'user')->value('id'));
+
+    $this->getJson(route('api.admin.users.index'))
         ->assertOk()
-        ->assertJsonPath('data.roles', ['user']);
+        ->assertJsonPath('meta.assignable_roles', ['user', 'manager'])
+        ->assertJsonPath('meta.total', 3)
+        ->assertJsonPath('data.0.can_edit_roles', false)
+        ->assertJsonPath('data.1.can_edit_roles', false)
+        ->assertJsonPath('data.2.can_edit_roles', true);
+});
+
+it('exposes every active role and full editability to an admin', function () {
+    Role::factory()->create(['name' => 'owner', 'level' => 200]);
+    Role::factory()->create(['name' => 'legacy', 'level' => 5, 'active' => false]);
+    Sanctum::actingAs(User::factory()->admin()->create());
+
+    $this->getJson(route('api.admin.users.index'))
+        ->assertOk()
+        ->assertJsonPath('meta.assignable_roles', ['user', 'manager', 'admin', 'owner'])
+        ->assertJsonPath('data.0.can_edit_roles', true);
+});
+
+it('returns the admin row shape after updating roles', function () {
+    Sanctum::actingAs(User::factory()->manager()->create());
+    $target = User::factory()->create();
+
+    $this->putJson(route('api.admin.users.roles.update', $target), ['roles' => ['manager']])
+        ->assertOk()
+        ->assertJsonPath('data.roles', ['manager'])
+        ->assertJsonPath('data.can_edit_roles', false);
 });
 
 it('lets an admin grant admin', function () {

@@ -39,6 +39,10 @@ Create a real admin: `./vendor/bin/sail artisan app:make-admin you@example.com`.
 
 Full endpoint list: `php artisan route:list --path=api`.
 
+## Roles
+
+Roles live in the `roles` table with a `level` (seeded: user 10, manager 50, admin 100). Admins may do anything, except remove the last administrator (by demotion or account deletion). Managers can list users and change roles by level: they may only edit users whose highest role level is strictly below their own, and only add or remove active roles whose level is at or below their own highest level. With the seeded roles a manager can promote a user to manager, but cannot edit another manager, an admin or themselves, and cannot grant admin. The admin users list returns `meta.assignable_roles` and a per-row `can_edit_roles` flag so the SPA follows the same rule.
+
 ## Extending
 
 - **Add a role**: add a constant on `App\Models\Role` and an entry in `database/seeders/RoleSeeder.php` (`['level' => n, 'description' => ...]`). `level` orders roles by privilege (user 10, manager 50, admin 100); higher means more privileged. Run `php artisan db:seed --class=RoleSeeder`.
@@ -58,7 +62,7 @@ Tests use SQLite in memory.
 
 ## Production notes
 
-- `APP_URL` must match the public API host: signed email-verification URLs are validated against it.
+- Email-verification links are signed on the path only (relative signature), so verification does not depend on `APP_URL`; still set `APP_URL` to the public API host for other generated URLs.
 - `FRONTEND_URL` must be the public SPA origin (used in email links).
 - CORS: `config/cors.php` allows `api/*`; set the allowed origins to your SPA origin.
 - Set `NUXT_PUBLIC_API_BASE` for the SPA build (for example `https://api.example.com/api`). The demo admin is not seeded outside `local`; use `app:make-admin`.

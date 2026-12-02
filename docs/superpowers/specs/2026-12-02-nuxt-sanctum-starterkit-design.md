@@ -150,9 +150,14 @@ is therefore `POST /api/user/two-factor/recovery-codes/show` {password}.
   if a `role_user` row links the user to `admin` (query written in the policy, per conventions).
 - `UserPolicy`:
   - `viewAny`: manager.
-  - `updateRoles($actor, $target, $newRoles)`: manager may only add/remove `manager`/`user`, never
-    touch a user holding `admin`, never grant `admin`. Rule: actor may change a role only if its
-    `level` < actor's highest level, and target's highest level < actor's highest level.
+  - `updateRoles($actor, $target, $newRoles)` (non-admins; admins pass via `before()`): the actor must
+    be a manager, the target's highest role level must be strictly below the actor's highest level, and
+    every role added or removed (diff between the target's current roles and `$newRoles`) must have a
+    `level` ≤ the actor's highest level. With the seeded roles a manager (50) can grant/remove `user`
+    and `manager` on plain users, but cannot edit peer managers, admins or themselves, nor grant `admin`.
+    Only active roles are assignable (422 otherwise).
+  - Admin users list exposes `meta.assignable_roles` and per-row `can_edit_roles` so the SPA mirrors
+    this rule without hard-coded role names.
   - Last-admin guard: removing `admin` from (or deleting) the last admin is refused (422), even by an admin.
 - `RolePolicy::viewAny`, `SettingPolicy::*`: admin only (via `before`).
 - `UserResource` includes `roles: [names]` and `can: {access_admin, manage_users, manage_settings, view_roles}`
@@ -217,7 +222,7 @@ last-admin guard), AdminSettings, MakeAdminCommand.
 - Challenge token stored in cache, 5 min, single use.
 - Password-in-body instead of timed password confirmation.
 - No scope column on `role_user` in the kit.
-- Manager rules: can grant/remove `manager` and `user` only; never touches admins.
+- Role management is level-based (see 5.6): roles at or below the actor's level, on targets strictly below it; managers never touch admins, peers or themselves.
 - Last-admin guard on demotion and deletion.
 - Avatar on the `public` disk (`storage:link`).
 - Tests on SQLite in-memory; MariaDB for dev only.

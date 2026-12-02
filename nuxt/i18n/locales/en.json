@@ -175,8 +175,8 @@
     },
     "editRoles": {
       "title": "Edit roles for {name}",
-      "readOnly": "This user is an administrator. Only an administrator can change their roles.",
-      "adminOnly": "Only an administrator can grant the admin role.",
+      "readOnly": "You can only change the roles of users below your own level.",
+      "levelLimited": "Roles above your own level cannot be granted or removed.",
       "saved": "Roles updated.",
       "forbidden": "You are not allowed to change this user’s roles."
     },

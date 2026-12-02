@@ -1,32 +1,35 @@
 <script setup lang="ts">
 import { Notify } from 'quasar'
-import type { User } from '~/types/api'
+import type { AdminUser } from '~/types/api'
 
 const props = defineProps<{
   modelValue: boolean
-  user: User | null
+  user: AdminUser | null
   roleNames: string[]
+  assignableRoles: string[]
 }>()
 
 const emit = defineEmits<{
   'update:modelValue': [value: boolean]
-  saved: [user: User]
+  saved: [user: AdminUser]
 }>()
 
 const { $api } = useNuxtApp()
 const { t } = useI18n()
-const auth = useAuthStore()
 
 const selected = ref<string[]>([])
 
-const actorIsAdmin = computed(() => auth.user?.roles.includes('admin') === true)
-const readOnly = computed(() => !actorIsAdmin.value && props.user?.roles.includes('admin') === true)
+const readOnly = computed(() => props.user?.can_edit_roles !== true)
+
+const optionNames = computed(() => [...new Set([...props.roleNames, ...props.assignableRoles, ...(props.user?.roles ?? [])])])
+
+const hasLockedRoles = computed(() => optionNames.value.some((name) => !props.assignableRoles.includes(name)))
 
 const options = computed(() =>
-  props.roleNames.map((name) => ({
+  optionNames.value.map((name) => ({
     label: name,
     value: name,
-    disable: readOnly.value || (name === 'admin' && !actorIsAdmin.value),
+    disable: readOnly.value || !props.assignableRoles.includes(name),
   })),
 )
 
@@ -36,7 +39,7 @@ const { loading, errors, run } = useForm(
       return
     }
     try {
-      const response = await $api<{ data: User }>(`/admin/users/${props.user.id}/roles`, {
+      const response = await $api<{ data: AdminUser }>(`/admin/users/${props.user.id}/roles`, {
         method: 'PUT',
         body: { roles: selected.value },
       })
@@ -75,7 +78,7 @@ watch(
         <q-card-section>
           <div class="text-h6">{{ $t('admin.editRoles.title', { name: user?.name ?? '' }) }}</div>
           <div v-if="readOnly" class="text-caption text-grey q-mt-sm">{{ $t('admin.editRoles.readOnly') }}</div>
-          <div v-else-if="!actorIsAdmin" class="text-caption text-grey q-mt-sm">{{ $t('admin.editRoles.adminOnly') }}</div>
+          <div v-else-if="hasLockedRoles" class="text-caption text-grey q-mt-sm">{{ $t('admin.editRoles.levelLimited') }}</div>
         </q-card-section>
         <q-card-section class="q-pt-none">
           <q-option-group v-model="selected" type="checkbox" :options="options" />

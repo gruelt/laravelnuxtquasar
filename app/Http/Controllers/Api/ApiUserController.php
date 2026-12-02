@@ -5,19 +5,20 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\IndexUsersRequest;
 use App\Http\Requests\Admin\UpdateUserRolesRequest;
-use App\Http\Resources\UserResource;
+use App\Http\Resources\AdminUserResource;
 use App\Models\Role;
 use App\Models\User;
 use App\Support\LastAdminGuard;
+use App\Support\RoleHierarchy;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\Gate;
 
 class ApiUserController extends Controller
 {
     /**
-     * List users, optionally filtered by search term and role.
+     * List users, optionally filtered by search term and role, with the roles the actor may assign.
      */
-    public function index(IndexUsersRequest $request): AnonymousResourceCollection
+    public function index(IndexUsersRequest $request, RoleHierarchy $hierarchy): AnonymousResourceCollection
     {
         Gate::authorize('viewAny', User::class);
 
@@ -38,13 +39,16 @@ class ApiUserController extends Controller
             ->orderBy('id')
             ->paginate((int) ($request->validated('per_page') ?? 15));
 
-        return UserResource::collection($users);
+        $actorLevel = $hierarchy->actorLevel($request->user());
+
+        return AdminUserResource::collectionForActorLevel($users, $actorLevel)
+            ->additional(['meta' => ['assignable_roles' => $hierarchy->assignableRoleNames($actorLevel)]]);
     }
 
     /**
      * Replace the roles of a user.
      */
-    public function updateRoles(UpdateUserRolesRequest $request, User $user, LastAdminGuard $guard): UserResource
+    public function updateRoles(UpdateUserRolesRequest $request, User $user, LastAdminGuard $guard, RoleHierarchy $hierarchy): AdminUserResource
     {
         /** @var list<string> $requestedNames */
         $requestedNames = $request->validated('roles');
@@ -64,6 +68,7 @@ class ApiUserController extends Controller
             $user->roles()->sync($roleIds);
         }
 
-        return new UserResource($user->fresh()->load('roles'));
+        return (new AdminUserResource($user->fresh()->load('roles')))
+            ->forActorLevel($hierarchy->actorLevel($request->user()));
     }
 }

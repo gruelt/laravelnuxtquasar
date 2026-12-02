@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Notify } from 'quasar'
 import type { QTableColumn } from 'quasar'
-import type { Paginated, Role, User } from '~/types/api'
+import type { AdminUser, AdminUsersPage, Role } from '~/types/api'
 
 definePageMeta({ middleware: ['auth', 'verified', 'two-factor-enforced', 'can'], can: 'manage_users' })
 
@@ -9,14 +9,15 @@ const { $api } = useNuxtApp()
 const { t } = useI18n()
 const auth = useAuthStore()
 
-const rows = ref<User[]>([])
+const rows = ref<AdminUser[]>([])
 const loading = ref(false)
 const search = ref('')
 const role = ref<string | null>(null)
 const roleNames = ref<string[]>(['user', 'manager', 'admin'])
+const assignableRoles = ref<string[]>([])
 const pagination = ref({ page: 1, rowsPerPage: 15, rowsNumber: 0 })
 
-const editing = ref<User | null>(null)
+const editing = ref<AdminUser | null>(null)
 const dialogOpen = ref(false)
 
 const columns = computed<QTableColumn[]>(() => [
@@ -38,7 +39,7 @@ async function fetchPage(page: number, perPage: number): Promise<void> {
   const requestId = ++latestRequest
   loading.value = true
   try {
-    const response = await $api<Paginated<User>>('/admin/users', {
+    const response = await $api<AdminUsersPage>('/admin/users', {
       query: {
         page,
         per_page: perPage,
@@ -50,6 +51,7 @@ async function fetchPage(page: number, perPage: number): Promise<void> {
       return
     }
     rows.value = response.data
+    assignableRoles.value = response.meta.assignable_roles
     pagination.value = { page: response.meta.current_page, rowsPerPage: response.meta.per_page, rowsNumber: response.meta.total }
   } catch {
     if (requestId === latestRequest) {
@@ -77,12 +79,12 @@ watch(role, () => {
 
 onBeforeUnmount(() => clearTimeout(debounce))
 
-function edit(user: User): void {
+function edit(user: AdminUser): void {
   editing.value = user
   dialogOpen.value = true
 }
 
-async function onSaved(updated: User): Promise<void> {
+async function onSaved(updated: AdminUser): Promise<void> {
   rows.value = rows.value.map((row) => (row.id === updated.id ? updated : row))
   if (updated.id === auth.user?.id) {
     try {
@@ -169,6 +171,6 @@ onMounted(async () => {
         </q-td>
       </template>
     </q-table>
-    <AdminEditUserRolesDialog v-model="dialogOpen" :user="editing" :role-names="roleNames" @saved="onSaved" />
+    <AdminEditUserRolesDialog v-model="dialogOpen" :user="editing" :role-names="roleNames" :assignable-roles="assignableRoles" @saved="onSaved" />
   </div>
 </template>

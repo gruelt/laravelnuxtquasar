@@ -175,8 +175,8 @@
     },
     "editRoles": {
       "title": "Modifier les rôles de {name}",
-      "readOnly": "Cet utilisateur est administrateur. Seul un administrateur peut modifier ses rôles.",
-      "adminOnly": "Seul un administrateur peut attribuer le rôle admin.",
+      "readOnly": "Vous ne pouvez modifier que les rôles des utilisateurs d’un niveau inférieur au vôtre.",
+      "levelLimited": "Les rôles d’un niveau supérieur au vôtre ne peuvent être ni attribués ni retirés.",
       "saved": "Rôles mis à jour.",
       "forbidden": "Vous n’êtes pas autorisé à modifier les rôles de cet utilisateur."
     },

@@ -23,7 +23,7 @@ class UpdateUserRolesRequest extends FormRequest
     {
         return [
             'roles' => ['required', 'array', 'min:1'],
-            'roles.*' => ['string', 'distinct', Rule::in(Role::query()->pluck('name')->all())],
+            'roles.*' => ['string', 'distinct', Rule::in(Role::query()->where('active', true)->pluck('name')->all())],
         ];
     }
 }
