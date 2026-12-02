@@ -5,8 +5,11 @@ use App\Http\Controllers\Api\ApiAvatarController;
 use App\Http\Controllers\Api\ApiPasswordController;
 use App\Http\Controllers\Api\ApiPreferencesController;
 use App\Http\Controllers\Api\ApiProfileController;
+use App\Http\Controllers\Api\ApiRoleController;
+use App\Http\Controllers\Api\ApiSettingController;
 use App\Http\Controllers\Api\ApiTokenController;
 use App\Http\Controllers\Api\ApiTwoFactorController;
+use App\Http\Controllers\Api\ApiUserController;
 use App\Http\Controllers\Api\Auth\ApiEmailVerificationController;
 use App\Http\Controllers\Api\Auth\ApiLoginController;
 use App\Http\Controllers\Api\Auth\ApiLogoutController;
@@ -51,5 +54,13 @@ Route::middleware('auth:sanctum')->group(function (): void {
         Route::delete('/user', [ApiAccountController::class, 'destroy'])->name('api.account.destroy');
         Route::get('/user/tokens', [ApiTokenController::class, 'index'])->name('api.tokens.index');
         Route::delete('/user/tokens/{tokenId}', [ApiTokenController::class, 'destroy'])->whereNumber('tokenId')->name('api.tokens.destroy');
+
+        Route::prefix('admin')->group(function (): void {
+            Route::get('/users', [ApiUserController::class, 'index'])->name('api.admin.users.index');
+            Route::put('/users/{user}/roles', [ApiUserController::class, 'updateRoles'])->whereNumber('user')->name('api.admin.users.roles.update');
+            Route::get('/roles', [ApiRoleController::class, 'index'])->name('api.admin.roles.index');
+            Route::get('/settings', [ApiSettingController::class, 'show'])->name('api.admin.settings.show');
+            Route::put('/settings', [ApiSettingController::class, 'update'])->name('api.admin.settings.update');
+        });
     });
 });
