@@ -1,5 +1,7 @@
 {
-  "app": { "name": "Starter Kit" },
+  "app": {
+    "name": "Starter Kit"
+  },
   "common": {
     "save": "Save",
     "cancel": "Cancel",
@@ -7,5 +9,62 @@
     "confirm": "Confirm",
     "loading": "Loading…",
     "error": "Something went wrong."
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "locale": {
+    "label": "Language"
+  },
+  "auth": {
+    "backToLogin": "Back to sign in",
+    "fields": {
+      "name": "Name",
+      "email": "Email",
+      "password": "Password",
+      "passwordConfirmation": "Confirm password",
+      "newPassword": "New password"
+    },
+    "login": {
+      "title": "Sign in",
+      "submit": "Sign in",
+      "forgot": "Forgot your password?",
+      "register": "Create an account"
+    },
+    "register": {
+      "title": "Create an account",
+      "submit": "Register",
+      "haveAccount": "Already have an account? Sign in"
+    },
+    "forgot": {
+      "title": "Forgot password",
+      "intro": "Enter your email and we will send you a reset link.",
+      "submit": "Send reset link"
+    },
+    "reset": {
+      "title": "Reset password",
+      "submit": "Reset password",
+      "success": "Your password has been reset."
+    },
+    "twoFactor": {
+      "title": "Two-factor authentication",
+      "codeIntro": "Enter the code from your authenticator app.",
+      "recoveryIntro": "Enter one of your recovery codes.",
+      "code": "Authentication code",
+      "recoveryCode": "Recovery code",
+      "submit": "Verify",
+      "useRecovery": "Use a recovery code",
+      "useCode": "Use an authentication code"
+    },
+    "verify": {
+      "title": "Verify your email",
+      "notice": "We sent you a verification link. Check your inbox and click the link to continue.",
+      "verifying": "Verifying your email…",
+      "failed": "This verification link is invalid or has expired.",
+      "resend": "Resend verification email",
+      "logout": "Sign out"
+    }
   }
 }

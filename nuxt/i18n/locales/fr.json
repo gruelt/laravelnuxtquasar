@@ -1,5 +1,7 @@
 {
-  "app": { "name": "Starter Kit" },
+  "app": {
+    "name": "Starter Kit"
+  },
   "common": {
     "save": "Enregistrer",
     "cancel": "Annuler",
@@ -7,5 +9,62 @@
     "confirm": "Confirmer",
     "loading": "Chargement…",
     "error": "Une erreur s'est produite."
+  },
+  "theme": {
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système"
+  },
+  "locale": {
+    "label": "Langue"
+  },
+  "auth": {
+    "backToLogin": "Retour à la connexion",
+    "fields": {
+      "name": "Nom",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "passwordConfirmation": "Confirmer le mot de passe",
+      "newPassword": "Nouveau mot de passe"
+    },
+    "login": {
+      "title": "Connexion",
+      "submit": "Se connecter",
+      "forgot": "Mot de passe oublié ?",
+      "register": "Créer un compte"
+    },
+    "register": {
+      "title": "Créer un compte",
+      "submit": "S’inscrire",
+      "haveAccount": "Déjà un compte ? Se connecter"
+    },
+    "forgot": {
+      "title": "Mot de passe oublié",
+      "intro": "Saisissez votre e-mail et nous vous enverrons un lien de réinitialisation.",
+      "submit": "Envoyer le lien"
+    },
+    "reset": {
+      "title": "Réinitialiser le mot de passe",
+      "submit": "Réinitialiser le mot de passe",
+      "success": "Votre mot de passe a été réinitialisé."
+    },
+    "twoFactor": {
+      "title": "Authentification à deux facteurs",
+      "codeIntro": "Saisissez le code de votre application d’authentification.",
+      "recoveryIntro": "Saisissez l’un de vos codes de récupération.",
+      "code": "Code d’authentification",
+      "recoveryCode": "Code de récupération",
+      "submit": "Vérifier",
+      "useRecovery": "Utiliser un code de récupération",
+      "useCode": "Utiliser un code d’authentification"
+    },
+    "verify": {
+      "title": "Vérifiez votre e-mail",
+      "notice": "Nous vous avons envoyé un lien de vérification. Consultez votre boîte de réception et cliquez sur le lien pour continuer.",
+      "verifying": "Vérification de votre e-mail…",
+      "failed": "Ce lien de vérification est invalide ou a expiré.",
+      "resend": "Renvoyer l’e-mail de vérification",
+      "logout": "Se déconnecter"
+    }
   }
 }
