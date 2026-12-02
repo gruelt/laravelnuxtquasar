@@ -19,10 +19,25 @@ class ApiLoginController extends Controller
             ->where('email', Str::lower(trim($request->string('email')->toString())))
             ->first();
 
-        if (! $user || ! Hash::check($request->string('password')->toString(), $user->password)) {
+        $passwordMatches = Hash::check(
+            $request->string('password')->toString(),
+            $user->password ?? $this->dummyHash(),
+        );
+
+        if (! $user || ! $passwordMatches) {
             throw ValidationException::withMessages(['email' => __('auth.failed')]);
         }
 
         return $issueAuthToken->handle($user, $request->string('device_name')->toString());
+    }
+
+    /**
+     * A hash verified when no user matches, so unknown emails cost as much as wrong passwords.
+     */
+    private function dummyHash(): string
+    {
+        static $hash = null;
+
+        return $hash ??= Hash::make('dummy-password');
     }
 }

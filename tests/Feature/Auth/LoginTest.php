@@ -48,3 +48,13 @@ it('lets an unverified user log out', function () {
 
     $this->withToken($token)->postJson('/api/auth/logout')->assertNoContent();
 });
+
+it('returns the same error for an unknown email as for a wrong password', function () {
+    User::factory()->create(['email' => 'john@example.com']);
+
+    $wrongPassword = $this->postJson('/api/auth/login', ['email' => 'john@example.com', 'password' => 'wrong', 'device_name' => 't']);
+    $unknownEmail = $this->postJson('/api/auth/login', ['email' => 'nobody@example.com', 'password' => 'wrong', 'device_name' => 't']);
+
+    $unknownEmail->assertUnprocessable()->assertJsonValidationErrors('email');
+    expect($unknownEmail->json('errors.email'))->toBe($wrongPassword->json('errors.email'));
+});
