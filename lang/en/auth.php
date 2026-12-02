@@ -22,4 +22,5 @@ return [
     'verification_link_sent' => 'A new verification link has been sent.',
     'verification_invalid' => 'This verification link is invalid or has expired.',
 
+    'last_admin' => 'You cannot delete the last administrator account.',
 ];

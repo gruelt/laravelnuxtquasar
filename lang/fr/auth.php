@@ -9,4 +9,5 @@ return [
     'email_already_verified' => 'Votre adresse e-mail est déjà vérifiée.',
     'verification_link_sent' => 'Un nouveau lien de vérification a été envoyé.',
     'verification_invalid' => 'Ce lien de vérification est invalide ou a expiré.',
+    'last_admin' => 'Vous ne pouvez pas supprimer le dernier compte administrateur.',
 ];

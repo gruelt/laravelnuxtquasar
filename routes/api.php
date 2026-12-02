@@ -1,5 +1,10 @@
 <?php
 
+use App\Http\Controllers\Api\ApiAccountController;
+use App\Http\Controllers\Api\ApiAvatarController;
+use App\Http\Controllers\Api\ApiPasswordController;
+use App\Http\Controllers\Api\ApiPreferencesController;
+use App\Http\Controllers\Api\ApiProfileController;
 use App\Http\Controllers\Api\Auth\ApiEmailVerificationController;
 use App\Http\Controllers\Api\Auth\ApiLoginController;
 use App\Http\Controllers\Api\Auth\ApiLogoutController;
@@ -28,6 +33,11 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::post('/auth/email/verification-notification', [ApiEmailVerificationController::class, 'resend'])->middleware('throttle:6,1')->name('api.verification.send');
 
     Route::middleware(['verified', 'two-factor.enforced'])->group(function (): void {
-        //
+        Route::put('/user/profile', [ApiProfileController::class, 'update'])->name('api.profile.update');
+        Route::put('/user/password', [ApiPasswordController::class, 'update'])->name('api.password.update');
+        Route::post('/user/avatar', [ApiAvatarController::class, 'store'])->name('api.avatar.store');
+        Route::delete('/user/avatar', [ApiAvatarController::class, 'destroy'])->name('api.avatar.destroy');
+        Route::put('/user/preferences', [ApiPreferencesController::class, 'update'])->name('api.preferences.update');
+        Route::delete('/user', [ApiAccountController::class, 'destroy'])->name('api.account.destroy');
     });
 });
