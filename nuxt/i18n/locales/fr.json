@@ -66,5 +66,94 @@
       "resend": "Renvoyer l’e-mail de vérification",
       "logout": "Se déconnecter"
     }
+  },
+  "menu": {
+    "main": "Principal",
+    "account": "Compte",
+    "admin": "Administration",
+    "dashboard": "Tableau de bord",
+    "profile": "Profil",
+    "password": "Mot de passe",
+    "security": "Sécurité",
+    "sessions": "Sessions",
+    "users": "Utilisateurs",
+    "roles": "Rôles",
+    "settings": "Paramètres",
+    "logout": "Se déconnecter",
+    "toggle": "Afficher ou masquer le menu",
+    "userMenu": "Menu utilisateur"
+  },
+  "dashboard": {
+    "welcome": "Bienvenue, {name}",
+    "intro": "Voici votre tableau de bord. Utilisez le menu pour gérer votre compte."
+  },
+  "error": {
+    "home": "Retour à l’accueil",
+    "403": {
+      "title": "Accès refusé",
+      "message": "Vous n’avez pas la permission d’afficher cette page."
+    },
+    "404": {
+      "title": "Page introuvable",
+      "message": "La page que vous recherchez n’existe pas."
+    },
+    "other": {
+      "title": "Une erreur s’est produite",
+      "message": "Une erreur inattendue est survenue. Veuillez réessayer."
+    }
+  },
+  "account": {
+    "profile": {
+      "title": "Profil",
+      "saved": "Profil mis à jour.",
+      "emailChanged": "Profil mis à jour. Un e-mail de vérification a été envoyé à votre nouvelle adresse.",
+      "avatar": "Avatar (image, 2 Mo max)",
+      "avatarRejected": "Le fichier doit être une image de 2 Mo maximum.",
+      "removeAvatar": "Supprimer l’avatar",
+      "dangerZone": "Zone de danger",
+      "deleteWarning": "La suppression de votre compte est définitive et irréversible.",
+      "deleteAccount": "Supprimer le compte",
+      "deleteConfirm": "Saisissez votre mot de passe pour supprimer définitivement votre compte."
+    },
+    "password": {
+      "title": "Mot de passe",
+      "current": "Mot de passe actuel",
+      "success": "Mot de passe mis à jour."
+    },
+    "security": {
+      "title": "Sécurité",
+      "forced": "L’authentification à deux facteurs est obligatoire pour votre compte. Configurez-la pour continuer.",
+      "enable": "Activer l’authentification à deux facteurs",
+      "disable": "Désactiver l’authentification à deux facteurs",
+      "disabled": "Authentification à deux facteurs désactivée.",
+      "disabledTitle": "L’authentification à deux facteurs est désactivée",
+      "disabledIntro": "Ajoutez une couche de sécurité supplémentaire à votre compte avec une application d’authentification.",
+      "enabledTitle": "Authentification à deux facteurs",
+      "enabledBadge": "Activée",
+      "enabledIntro": "Votre compte est protégé par une application d’authentification.",
+      "setupTitle": "Configurez votre application d’authentification",
+      "setupIntro": "Scannez ce code QR avec votre application d’authentification, puis saisissez le code affiché.",
+      "secretLabel": "Ou saisissez cette clé manuellement :",
+      "recoveryCodes": "Codes de récupération",
+      "recoveryIntro": "Conservez ces codes en lieu sûr. Chacun peut être utilisé une seule fois si vous perdez l’accès à votre application d’authentification.",
+      "copy": "Copier",
+      "copied": "Codes de récupération copiés.",
+      "download": "Télécharger",
+      "continue": "Continuer",
+      "done": "Terminé",
+      "showCodes": "Afficher les codes de récupération",
+      "regenerate": "Régénérer les codes de récupération"
+    },
+    "sessions": {
+      "title": "Sessions",
+      "thisDevice": "Cet appareil",
+      "lastUsed": "Dernière utilisation : {date}",
+      "never": "jamais",
+      "revoke": "Révoquer",
+      "revokeTitle": "Révoquer la session",
+      "revokeMessage": "Déconnecter l’appareil « {name} » ?",
+      "logoutOthers": "Déconnecter les autres appareils",
+      "loggedOutOthers": "Les autres appareils ont été déconnectés."
+    }
   }
 }

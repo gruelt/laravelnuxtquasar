@@ -1,8 +1,17 @@
 <script setup lang="ts">
+import { Notify } from 'quasar'
 import type { Locale } from '~/types/api'
 
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 const { setLocale } = useTheme()
+
+async function change(value: Locale): Promise<void> {
+  try {
+    await setLocale(value)
+  } catch {
+    Notify.create({ type: 'negative', message: t('common.error') })
+  }
+}
 
 const options = [
   { value: 'en', label: 'English' },
@@ -21,6 +30,6 @@ const options = [
     outlined
     options-dense
     style="min-width: 120px"
-    @update:model-value="(value: Locale) => setLocale(value)"
+    @update:model-value="change"
   />
 </template>
