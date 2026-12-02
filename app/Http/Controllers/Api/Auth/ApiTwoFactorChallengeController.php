@@ -20,15 +20,25 @@ class ApiTwoFactorChallengeController extends Controller
         IssueAuthToken $issueAuthToken,
     ): JsonResponse {
         $challengeToken = $request->string('challenge_token')->toString();
-        $resolved = $challenge->resolve($challengeToken);
+        $lock = $challenge->lock($challengeToken);
 
-        if ($resolved === null || ! $this->codeIsValid($request, $resolved['user'], $provider)) {
-            $challenge->recordFailure($challengeToken);
-
+        if (! $lock->get()) {
             throw ValidationException::withMessages(['code' => __('auth.two_factor_failed')]);
         }
 
-        $challenge->consume($challengeToken);
+        try {
+            $resolved = $challenge->resolve($challengeToken);
+
+            if ($resolved === null || ! $this->codeIsValid($request, $resolved['user'], $provider)) {
+                $challenge->recordFailure($challengeToken);
+
+                throw ValidationException::withMessages(['code' => __('auth.two_factor_failed')]);
+            }
+
+            $challenge->consume($challengeToken);
+        } finally {
+            $lock->release();
+        }
 
         return $issueAuthToken->handle($resolved['user'], $resolved['device_name']);
     }

@@ -64,3 +64,34 @@ it('invalidates the challenge after five wrong codes', function () {
 
     expect(app(TwoFactorLoginChallenge::class)->resolve($challenge))->toBeNull();
 });
+
+it('refuses a submission while the challenge is being processed', function () {
+    $user = User::factory()->withTwoFactor()->create();
+    $challengeService = app(TwoFactorLoginChallenge::class);
+    $challenge = $challengeService->create($user, 't');
+    $code = app(Google2FA::class)->getCurrentOtp(decrypt($user->two_factor_secret));
+
+    $lock = $challengeService->lock($challenge);
+    expect($lock->get())->toBeTrue();
+
+    $this->postJson('/api/auth/two-factor-challenge', ['code' => $code, 'challenge_token' => $challenge])
+        ->assertUnprocessable()->assertJsonValidationErrors('code');
+
+    $lock->release();
+
+    expect($challengeService->resolve($challenge))->not->toBeNull();
+});
+
+it('expires five minutes after creation even after a failure', function () {
+    $user = User::factory()->withTwoFactor()->create();
+    $challengeService = app(TwoFactorLoginChallenge::class);
+    $challenge = $challengeService->create($user, 't');
+
+    $this->travel(4)->minutes();
+    $this->postJson('/api/auth/two-factor-challenge', ['challenge_token' => $challenge, 'code' => '000000'])
+        ->assertUnprocessable();
+    expect($challengeService->resolve($challenge))->not->toBeNull();
+
+    $this->travel(2)->minutes();
+    expect($challengeService->resolve($challenge))->toBeNull();
+});
