@@ -23,7 +23,7 @@ composer install   # no local PHP: docker run --rm -u "$(id -u):$(id -g)" -v "$(
 
 | Service | URL |
 | --- | --- |
-| API | http://localhost |
+| API | http://localhost/api |
 | SPA (Nuxt) | http://localhost:3000 |
 | Mailpit | http://localhost:8025 |
 
