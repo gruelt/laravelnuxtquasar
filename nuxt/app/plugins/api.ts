@@ -23,7 +23,10 @@ export default defineNuxtPlugin(() => {
       }
       options.headers = headers
     },
-    async onResponseError({ response }) {
+    async onResponseError({ response, options }) {
+      if ((options as { skipAuthRedirect?: boolean }).skipAuthRedirect) {
+        return
+      }
       const current = router.currentRoute.value
       if (response.status === 401) {
         auth.clear()

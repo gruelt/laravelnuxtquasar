@@ -54,6 +54,10 @@ export function useTheme() {
       accent.value = storedAccent
     }
     apply()
+    const storedLocale = localStorage.getItem(LOCALE_KEY)
+    if (storedLocale === 'en' || storedLocale === 'fr') {
+      void (nuxtApp.$i18n as { setLocale: (l: string) => Promise<void> }).setLocale(storedLocale)
+    }
   }
 
   function applyFromUser(user: User): void {

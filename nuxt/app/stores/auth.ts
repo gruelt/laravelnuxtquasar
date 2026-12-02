@@ -48,11 +48,11 @@ export const useAuthStore = defineStore('auth', {
         const stored = localStorage.getItem(TOKEN_KEY)
         if (stored) {
           this.token = stored
-          await this.fetchUser()
+          await this.fetchUser(true)
         }
-      } catch {
-        // Invalid or expired token (401 already clears via $api); network errors leave state as is.
-        if (!this.user) {
+      } catch (e) {
+        const err = e as { status?: number; statusCode?: number }
+        if ((err.status ?? err.statusCode) === 401) {
           this.clear()
         }
       } finally {
@@ -60,9 +60,11 @@ export const useAuthStore = defineStore('auth', {
       }
     },
 
-    async fetchUser(): Promise<void> {
+    async fetchUser(silent = false): Promise<void> {
       const { $api } = useNuxtApp()
-      const response = await $api<{ data: User }>('/user')
+      const response = await $api<{ data: User }>('/user', {
+        skipAuthRedirect: silent,
+      } as Record<string, unknown>)
       this.user = response.data
     },
 
