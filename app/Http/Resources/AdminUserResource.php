@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -58,6 +59,19 @@ class AdminUserResource extends UserResource
         return [
             ...parent::toArray($request),
             'can_edit_roles' => $this->actorIsUnrestricted || $targetLevel < $this->actorLevel,
+            'can_impersonate' => $this->actorIsUnrestricted
+                && $this->id !== $request->user()?->id
+                && ! $this->roles->contains('name', Role::Admin),
         ];
+    }
+
+    /**
+     * Rows of the admin list never describe the acting token.
+     *
+     * @return array{id: int, name: string}|null
+     */
+    protected function impersonatorPayload(): ?array
+    {
+        return null;
     }
 }

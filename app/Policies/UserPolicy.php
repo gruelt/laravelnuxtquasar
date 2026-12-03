@@ -16,6 +16,10 @@ class UserPolicy
      */
     public function before(User $user, string $ability): ?bool
     {
+        if ($ability === 'impersonate') {
+            return null;
+        }
+
         $isAdmin = RoleUser::query()
             ->where('user_id', $user->id)
             ->whereHas('role', fn ($query) => $query->where('name', Role::Admin))
@@ -72,5 +76,22 @@ class UserPolicy
 
         return $changedRoles->count() === count($changedNames)
             && $changedRoles->every(fn (Role $role): bool => $role->level <= $actorLevel);
+    }
+
+    /**
+     * Only admins may impersonate, never themselves nor another admin.
+     */
+    public function impersonate(User $actor, User $target): bool
+    {
+        if ($actor->is($target)) {
+            return false;
+        }
+
+        $isAdmin = fn (User $user): bool => RoleUser::query()
+            ->where('user_id', $user->id)
+            ->whereHas('role', fn ($query) => $query->where('name', Role::Admin))
+            ->exists();
+
+        return $isAdmin($actor) && ! $isAdmin($target);
     }
 }

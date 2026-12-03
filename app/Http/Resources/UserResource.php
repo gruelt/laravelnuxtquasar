@@ -5,6 +5,7 @@ namespace App\Http\Resources;
 use App\Models\Role;
 use App\Models\Setting;
 use App\Models\User;
+use App\Support\Impersonation;
 use App\Support\TwoFactorRequirement;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -43,7 +44,20 @@ class UserResource extends JsonResource
                 'manage_settings' => $canManageSettings,
                 'view_roles' => $this->resource->can('viewAny', Role::class),
             ],
+            'impersonator' => $this->impersonatorPayload(),
             'created_at' => $this->created_at,
         ];
+    }
+
+    /**
+     * The admin impersonating this user through the current token, if any.
+     *
+     * @return array{id: int, name: string}|null
+     */
+    protected function impersonatorPayload(): ?array
+    {
+        $impersonator = Impersonation::impersonatorOf($this->resource);
+
+        return $impersonator ? ['id' => $impersonator->id, 'name' => $impersonator->name] : null;
     }
 }

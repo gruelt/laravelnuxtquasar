@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Notify } from 'quasar'
+import { Dialog, Notify } from 'quasar'
 import type { QTableColumn } from 'quasar'
 import type { AdminUser, AdminUsersPage, Role } from '~/types/api'
 
@@ -82,6 +82,24 @@ onBeforeUnmount(() => clearTimeout(debounce))
 function edit(user: AdminUser): void {
   editing.value = user
   dialogOpen.value = true
+}
+
+function impersonate(user: AdminUser): void {
+  Dialog.create({
+    title: t('admin.users.impersonateTitle', { name: user.name }),
+    message: t('admin.users.impersonateMessage', { name: user.name }),
+    cancel: { flat: true, label: t('common.cancel') },
+    ok: { color: 'primary', label: t('common.confirm') },
+    persistent: true,
+  }).onOk(async () => {
+    try {
+      await auth.impersonate(user.id)
+      await navigateTo('/')
+    } catch (e) {
+      const status = (e as { status?: number; statusCode?: number }).status ?? (e as { statusCode?: number }).statusCode
+      Notify.create({ type: 'negative', message: t(status === 403 ? 'admin.users.impersonateFailed' : 'common.error') })
+    }
+  })
 }
 
 async function onSaved(updated: AdminUser): Promise<void> {
@@ -167,6 +185,9 @@ onMounted(async () => {
       </template>
       <template #body-cell-actions="props">
         <q-td :props="props">
+          <q-btn v-if="props.row.can_impersonate" flat round dense icon="switch_account" :aria-label="$t('admin.users.impersonate')" @click="impersonate(props.row)">
+            <q-tooltip>{{ $t('admin.users.impersonate') }}</q-tooltip>
+          </q-btn>
           <q-btn flat round dense icon="edit" :aria-label="$t('admin.users.editRoles')" @click="edit(props.row)" />
         </q-td>
       </template>

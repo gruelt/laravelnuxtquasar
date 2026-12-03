@@ -171,7 +171,11 @@
       "yes": "Oui",
       "no": "Non",
       "editRoles": "Modifier les rôles",
-      "noData": "Aucun utilisateur trouvé."
+      "noData": "Aucun utilisateur trouvé.",
+      "impersonate": "Se connecter en tant que cet utilisateur",
+      "impersonateTitle": "Se connecter en tant que {name}",
+      "impersonateMessage": "Vous naviguerez dans l’application en tant que {name} jusqu’à ce que vous reveniez à votre compte.",
+      "impersonateFailed": "Vous ne pouvez pas vous connecter en tant que cet utilisateur."
     },
     "editRoles": {
       "title": "Modifier les rôles de {name}",
@@ -196,5 +200,9 @@
       "warnMessage": "Vous avez un rôle qui exigera la 2FA et vous ne l’avez pas activée. Il vous sera demandé de la configurer immédiatement.",
       "warnConfirm": "Enregistrer quand même"
     }
+  },
+  "impersonation": {
+    "banner": "Vous êtes connecté en tant que {name}.",
+    "leave": "Revenir à mon compte"
   }
 }
