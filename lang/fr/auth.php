@@ -11,6 +11,7 @@ return [
     'verification_invalid' => 'Ce lien de vérification est invalide ou a expiré.',
     'last_admin' => 'Le dernier administrateur ne peut pas être retiré.',
     'current_token' => 'Utilisez la déconnexion pour révoquer l’appareil actuel.',
+    'not_impersonating' => 'Vous n’incarnez aucun utilisateur.',
     'two_factor_already_enabled' => 'L’authentification à deux facteurs est déjà activée.',
     'two_factor_not_enabled' => 'L’authentification à deux facteurs n’est pas activée.',
     'two_factor_no_pending_setup' => 'Aucune configuration à deux facteurs n’est en cours. Lancez d’abord la configuration.',

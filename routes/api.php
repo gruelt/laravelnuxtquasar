@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\ApiAccountController;
 use App\Http\Controllers\Api\ApiAvatarController;
+use App\Http\Controllers\Api\ApiImpersonationController;
 use App\Http\Controllers\Api\ApiPasswordController;
 use App\Http\Controllers\Api\ApiPreferencesController;
 use App\Http\Controllers\Api\ApiProfileController;
@@ -33,6 +34,7 @@ Route::middleware('auth:sanctum')->group(function (): void {
 
     Route::post('/auth/logout', [ApiLogoutController::class, 'logout'])->name('api.logout');
     Route::post('/auth/logout-others', [ApiLogoutController::class, 'logoutOthers'])->name('api.logout-others');
+    Route::delete('/auth/impersonate', [ApiImpersonationController::class, 'destroy'])->name('api.impersonate.leave');
 
     Route::post('/auth/email/verify', [ApiEmailVerificationController::class, 'verify'])->name('api.verification.verify');
     Route::post('/auth/email/verification-notification', [ApiEmailVerificationController::class, 'resend'])->middleware('throttle:6,1')->name('api.verification.send');
@@ -58,6 +60,7 @@ Route::middleware('auth:sanctum')->group(function (): void {
         Route::prefix('admin')->group(function (): void {
             Route::get('/users', [ApiUserController::class, 'index'])->name('api.admin.users.index');
             Route::put('/users/{user}/roles', [ApiUserController::class, 'updateRoles'])->whereNumber('user')->name('api.admin.users.roles.update');
+            Route::post('/users/{user}/impersonate', [ApiImpersonationController::class, 'store'])->whereNumber('user')->name('api.admin.users.impersonate');
             Route::get('/roles', [ApiRoleController::class, 'index'])->name('api.admin.roles.index');
             Route::get('/settings', [ApiSettingController::class, 'show'])->name('api.admin.settings.show');
             Route::put('/settings', [ApiSettingController::class, 'update'])->name('api.admin.settings.update');

@@ -5,6 +5,7 @@ const { brand } = useAppConfig()
 <template>
   <q-layout view="hHh lpR fFf">
     <q-page-container>
+      <ImpersonationBanner />
       <q-page class="row items-center justify-center q-pa-md">
         <div class="column items-center" style="width: 100%; max-width: 420px">
           <div class="row items-center q-mb-lg q-gutter-sm">

@@ -25,6 +25,7 @@ const drawerOpen = ref($q.screen.gt.sm)
     </q-drawer>
 
     <q-page-container>
+      <ImpersonationBanner />
       <q-page class="q-pa-md">
         <slot />
       </q-page>

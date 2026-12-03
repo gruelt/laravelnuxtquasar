@@ -19,11 +19,13 @@ export interface User {
     manage_settings: boolean
     view_roles: boolean
   }
+  impersonator: { id: number; name: string } | null
   created_at: string
 }
 
 export interface AdminUser extends User {
   can_edit_roles: boolean
+  can_impersonate: boolean
 }
 
 export interface TokenInfo {

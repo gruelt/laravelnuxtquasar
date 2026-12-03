@@ -171,7 +171,11 @@
       "yes": "Yes",
       "no": "No",
       "editRoles": "Edit roles",
-      "noData": "No users found."
+      "noData": "No users found.",
+      "impersonate": "Log in as this user",
+      "impersonateTitle": "Log in as {name}",
+      "impersonateMessage": "You will browse the app as {name} until you return to your account.",
+      "impersonateFailed": "You cannot log in as this user."
     },
     "editRoles": {
       "title": "Edit roles for {name}",
@@ -196,5 +200,9 @@
       "warnMessage": "You hold a role that will require 2FA and you have not enabled it. You will be asked to set up 2FA immediately.",
       "warnConfirm": "Save anyway"
     }
+  },
+  "impersonation": {
+    "banner": "You are logged in as {name}.",
+    "leave": "Back to my account"
   }
 }

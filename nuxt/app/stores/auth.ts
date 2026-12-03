@@ -20,6 +20,7 @@ export const useAuthStore = defineStore('auth', {
 
   getters: {
     isAuthenticated: (state): boolean => state.token !== null && state.user !== null,
+    isImpersonating: (state): boolean => state.user?.impersonator != null,
     can: (state) => (flag: keyof User['can']): boolean => state.user?.can?.[flag] === true,
   },
 
@@ -107,6 +108,22 @@ export const useAuthStore = defineStore('auth', {
       })
       this.setToken(response.token)
       this.user = response.user
+    },
+
+    async impersonate(userId: number): Promise<void> {
+      const { $api } = useNuxtApp()
+      const response = await $api<AuthResponse>(`/admin/users/${userId}/impersonate`, { method: 'POST' })
+      this.setToken(response.token)
+      this.user = response.user
+      useTheme().applyFromUser(response.user)
+    },
+
+    async stopImpersonating(): Promise<void> {
+      const { $api } = useNuxtApp()
+      const response = await $api<AuthResponse>('/auth/impersonate', { method: 'DELETE' })
+      this.setToken(response.token)
+      this.user = response.user
+      useTheme().applyFromUser(response.user)
     },
 
     async logout(): Promise<void> {
